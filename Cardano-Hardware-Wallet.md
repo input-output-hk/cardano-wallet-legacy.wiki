@@ -55,11 +55,11 @@ need the root secret key for it.
 
 These endpoints are implemented in `CO-427-foundation` branch, with some dependencies from the old `wallet`. PR can be found [here](https://github.com/input-output-hk/cardano-sl/pull/3749/).
 
-# Integration Tests
+## Integration Tests
 
 Currently we have integration tests for externally-signed transactions only (i.e. for `postUnsignedTransaction` and `postSignedTransaction` endpoints). It can be found in `mafo/CO-424-minimum` branch. PR can be found [here](https://github.com/input-output-hk/cardano-sl/pull/3780/).
 
-# TODO
+## TODO
 
 1. Finish PR `#3749` and merge it in `develop`.
 2. Add integration tests for endpoints for working with external wallets (create, restore, delete).
