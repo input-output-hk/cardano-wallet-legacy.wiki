@@ -14,39 +14,39 @@
 ## Cardano Address
                                                                                                                                                                                                  
 ```
-+----------------------------------------------------------------------------------------------------------+
-|                            Base-58 Encoded CBOR-Serialized Object with CRC*                              |
-|                                                                                                          |
-| DdzFFzCqrhstiVdBdYEAmpLPtSWxFYyhS5qXsr8NcwUiYsNRGPCrxHxoZAU8HqXcciT7T8srYcBLq29xJD4xZw16REKyhJC9PFGgPSbX |
-|                                                                                                          |
-+----------------------------------------------------------------------------------------------------------+
-                                                     |
-                                                     |
-                                                     v
-+----------------------------------------------------------------------------------------------------------+
-|       Address Root        |            Address Attributes              |             AddrType            |
-|                           |                                            |                                 |
-|  Opaque Hash (224 bits)   |  Derivation Path* + Stake + Network Magic  |  PubKey | (Script) | RedeemAddr |
-|                           |             (open for extension)           |      (open for extension)       |
-+----------------------------------------------------------------------------------------------------------+
++---------------------------------------------------------------------+
+|         Base-58 Encoded CBOR-Serialized Object with CRC*            |
+|                                                                     |
+| DdzFFzCqrhstiVdBdYEAmpLPtSWxFYy...rYcBLq29xJD4xZw16REKyhJC9PFGgPSbX |
+|                                                                     |
++---------------------------------------------------------------------+
+                                  |
+                                  |
+                                  v
++------------------------------------------------------------------------+
+|   Address Root  |    Address Attributes   |          AddrType          |
+|                 |                         |                            |
+| Hash (224 bits) | Der. Path* + Stake + NM | PubKey | (Script) | Redeem |
+|                 |   (open for extension)  |    (open for extension)    |
++------------------------------------------------------------------------+
              |                 |                                           
-             |                 |   +-----------------------------------+   
-             v                 |   |         Derivation Path           |   
-+---------------------------+  |-->|                                   |   
-|  SHA3-256 >> Blake2b_224  |  |   |  ChaChaPoly* AccountIx/AddressIx  |   
-|                           |  |   +-----------------------------------+   
-|  -AddrType                |  |                                           
-|  -ASD* (~AddrType+PubKey) |  |   +-----------------------------------+   
-|  -Address Attributes      |  |   |        Stake Distribution         |   
-+---------------------------+  |   |                                   |   
-                               |-->|   BootstrapEra | (Single | Multi) |   
-                               |   +-----------------------------------+   
-                               |                                           
-                               |   +-----------------------------------+   
-                               |   |           Network Magic           |   
-                               |-->|                                   |   
-                                   |  Addr Discr: MainNet vs TestNet   |   
-                                   +-----------------------------------+   
+             |                 |   +----------------------------------+   
+             v                 |   |        Derivation Path           |   
++---------------------------+  |-->|                                  |   
+|  SHA3-256 >> Blake2b_224  |  |   | ChaChaPoly* AccountIx/AddressIx  |   
+|                           |  |   +----------------------------------+   
+|  -AddrType                |  |                                          
+|  -ASD* (~AddrType+PubKey) |  |   +----------------------------------+   
+|  -Address Attributes      |  |   |       Stake Distribution         |   
++---------------------------+  |   |                                  |   
+                               |-->|  BootstrapEra | (Single | Multi) |   
+                               |   +----------------------------------+   
+                               |                                          
+                               |   +----------------------------------+   
+                               |   |          Network Magic           |   
+                               |-->|                                  |   
+                                   | Addr Discr: MainNet vs TestNet   |   
+                                   +----------------------------------+   
 
 ```
 <p align="center"><small>Fig 1.</small></p>
@@ -79,32 +79,32 @@ known.
 
 
 ```
-+----------------------------------------------------------------------------------------------------------+
-|                      BIP-39 Encoded 128 bits Seed with CRC a.k.a 12 Mnemonic Words                       |
-|                                                                                                          |
-|           squirrel material silly twice direct slush pistol razor become junk kingdom flee               |
-|                                                    +                                                     |
-|                                         Base58-Encoded Passphrase                                        |
-|                                                                                                          |
-+----------------------------------------------------------------------------------------------------------+
-                        |                                                     
-                        |                                                    
-                        v                                                     
-+--------------------------------------------------+   +---------------------------------------------------+
-|              Wallet Private Key                  |-->|                Wallet Public Key                  |
-+--------------------------------------------------+   +---------------------------------------------------+
-                        |                                                     
-                        | (+ passphrase)                                                   
-                        v                                                     
-+--------------------------------------------------+   +---------------------------------------------------+
-|             Account Private Key                  |-->|                Account Public Key                 |
-+--------------------------------------------------+   +---------------------------------------------------+
-                        |                                                     
-                        | (+ passphrase)                                                     
-                        v                                                     
-+--------------------------------------------------+   +---------------------------------------------------+
-|             Address Private Key                  |-->|                Address Public Key                 |
-+--------------------------------------------------+   +---------------------------------------------------+
++-------------------------------------------------------------------------+
+|      BIP-39 Encoded 128 bits Seed with CRC a.k.a 12 Mnemonic Words      |
+|                                                                         |
+| squirrel material silly twice direct ... razor become junk kingdom flee |
+|                                          +                              |
+|                               Base58-Encoded Passphrase                 |
+|                                                                         |
++-------------------------------------------------------------------------+
+              |                                                     
+              |                                                    
+              v                                                     
++--------------------------+   +-----------------------+
+|    Wallet Private Key    |-->|   Wallet Public Key   |
++--------------------------+   +-----------------------+
+              |                                            
+              | (+ passphrase)                                          
+              v                                            
++--------------------------+   +-----------------------+
+|   Account Private Key    |-->|   Account Public Key  |
++--------------------------+   +-----------------------+
+              |                                            
+              | (+ passphrase)                                            
+              v                                            
++--------------------------+   +-----------------------+
+|   Address Private Key    |-->|   Address Public Key  |
++--------------------------+   +-----------------------+
 ```
 <p align="center"><small>Fig 2.</small></p>
 
