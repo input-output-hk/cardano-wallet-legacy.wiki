@@ -2,6 +2,10 @@
 
 ## Table of Contents
 
+### Team Members
+
+See: https://github.com/orgs/input-output-hk/teams/wallet-backend
+
 ### Roadmap 
 
 - [The Great Cleanup](https://iohk.myjetbrains.com/youtrack/issue/CO-372)
@@ -9,3 +13,7 @@
 - [Wallet Decoupling](Wallet-Decoupling)
 - [Address Derivation à la BIP-44](Hierarchical-Key-Derivation)
 - [Hardware Wallet](Hardware-Wallet)
+
+### Development Process
+
+FIXME: Write down guidelines and dev processes followed by the wallet team.
