@@ -1,5 +1,15 @@
 # Wallet Decoupling
 
+# Team Members
+
+| Name             | GitHub Handle | Focus |
+| ---              | ---           | ---   |
+| Johannes Lund    | @anviking     | 100%  |
+| Matt Parsons     | @parsonsmatt  | 100%  |
+| Matthias Benkort | @KtorZ        | 50%   |
+| Pawel Jakubas    | @paweljakubas | 100%  |
+
+
 # Current State
 
 ## Cardano-SL Wallet
@@ -47,7 +57,7 @@ used by nodes and the Rust CLI. This protocol enables us (amongst other things) 
 - Receive blocks from the network, from a given hash
 
 
-## Cardano-SL Haskell Backend (Shelly)
+## Cardano-SL Haskell Backend (Shelley)
 
 _? unknown ?_
 
@@ -176,7 +186,7 @@ the Node <-> Node protocol in order to submit transactions.
 1. - [ ] The Wallet _must_ have a way to submit transactions to a node.
 1. - [ ] The Wallet _must_ be able to receive blocks via multiple simultaneous channels (at least two).
 1. - [ ] The Wallet _should_ be compatible with the existing / Byron node.
-1. - [ ] It _should_ be relatively easy to transition from a Byron node to a Shelly node implementing Ouroboros Genesis.
+1. - [ ] It _should_ be relatively easy to transition from a Byron node to a Shelley node implementing Ouroboros Genesis.
 1. - [ ] The Node _should_ provide an API for process management. 
 1. - [ ] The Node _should_ provide an API for process monitoring.
 1. - [ ] The protocol(s) by which the Wallet receives blocks and submit transactions _should_ be specified in a language-neutral specification document(s).
