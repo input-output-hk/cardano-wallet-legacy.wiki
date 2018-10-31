@@ -441,4 +441,3 @@ explicitly.  We ought to trust callers to select the right derivation scheme.
 | [CIP-Scheme In Address](https://github.com/input-output-hk/cardano-sl/blob/develop/docs/proposals/csl-2104-crypto-scheme-changes-in-address.md) | Interesting read to understand classic address scheme | 
 | [CIP-0004-Short Addresses](https://github.com/input-output-hk/cardano-specs/blob/master/proposals/0004-ShortAddresses.md) | Interesting read to understand downsides of classic scheme and possible evolutions | 
 | [Sequential Derivation Scheme](https://drive.google.com/file/d/15hjAoZ-IPeex71SPVsuHKk6MCOhE5XsQ/view) | Draft from Vincent inspired by BIP-44 with extra inputs |
-| [Alfredo's  grooming](https://gist.github.com/adinapoli-iohk/1059c383c3c956a99150be297c7e0c75) | Implementation ideas about moving forward |
