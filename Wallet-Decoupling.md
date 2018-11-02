@@ -129,9 +129,8 @@ At the moment, the Wallet is used as a kind of proxy to relay these pieces of in
 but in order to properly decouple the Wallet from the node, we should look into moving this
 API onto the node, with a possible redesign as we do it. 
 
-It's not unrealistic (and actually advised) to have a transition period where
-the wallet will still respond to the endpoints above via implementing the node's
-API. 
+In order to avoid breaking the API versioning contract, we will be required to support the Node API in the V1 of `cardano-wallet`.
+The V2 of the wallet API will not need to support it.
 
 Additionally, the Wallet also may require the `systemStart` to be available in
 such API in order to compute a few things from it.
