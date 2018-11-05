@@ -256,13 +256,13 @@ We have two options here:
 > certificates signed by a common authority. 
 
 
-### Main U/S (16 man/day)
+### Main U/S (19 man/day)
 
-**(3 man/day)** Define the Node Monitoring & Node Management API(s) via Swagger  
+**(1 man/day)** Define the Node Monitoring & Node Management API(s) via Swagger  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
-**(10 man/day)** Implement the API(s) on the node's side and have them started with it  
+**(15 man/day)** Implement the API(s) on the node's side and have them started with it  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
@@ -286,13 +286,13 @@ and `infra` to implement the protocol.
 Part of this milestone may concern the design of such protocol, alongside the Haskell team
 working on this. 
 
-### Main U/S **(34-37 man/day)**
+### Main U/S **(38-41 man/day)**
 
-**(2-5 man/day)** Comprehend and integrate with (part of) the Node-To-Node protocol to submit transactions  
+**(10 man/day)** Comprehend and integrate with (part of) the Node-To-Node protocol to submit transactions  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
-**(2 man/day)** Clearly identify current areas where transactions are submitted / resubmitted  
+**(3 man/day)** Clearly identify current areas where transactions are submitted / resubmitted  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
@@ -304,7 +304,7 @@ working on this.
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
-**(10 man/day)** Replace current direct usage of the diffusion layer by the interface above  
+**(8 man/day)** Replace current direct usage of the diffusion layer by the interface above  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
@@ -326,9 +326,9 @@ Part of this milestone will be dedicated to designing and specifying this new pr
 but only at a later stage. 
 
 
-### Main U/S (42-47 man/day)
+### Main U/S (48 man/day)
 
-**(2-5 man/day)** Comprehend and integrate with (part of) the Node-To-Node protocol to receive blocks  
+**(8 man/day)** Comprehend and integrate with (part of) the Node-To-Node protocol to receive blocks  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
