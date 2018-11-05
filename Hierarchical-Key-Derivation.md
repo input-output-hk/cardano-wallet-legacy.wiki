@@ -366,25 +366,25 @@ types but also define a proper structure to host external wallets. We may want
 to define the `addressGap` at the wallet level and remove anything unecessary
 (like the spending password and corresponding update date). 
 
-### Main U/S ( man/day)
+### Main U/S (x man/day)
 
-**(2 man/day)** Review and Design API for external wallets  
+**(x man/day)** Review and Design API for external wallets  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
-**(1 man/day)** Stub handlers with dummy implementation   
+**(x man/day)** Stub handlers with dummy implementation   
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
-**(5 man/day)** Implement / Review creation of external wallets from a list of public keys  
+**(x man/day)** Implement / Review creation of external wallets from a list of public keys  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
-**(5 man/day)** Implement / Review creation and validation of unsigned transactions for external wallets  
+**(x man/day)** Implement / Review creation and validation of unsigned transactions for external wallets  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
-**(12 man/day)** Implement / Review restoration of external wallets
+**(x man/day)** Implement / Review restoration of external wallets
 
 
 ## B. Address Pool Algorithm
@@ -399,9 +399,9 @@ gam limit. It's really about applying the algorithm and defining some sort of
 in-memory structure to track addresses and their corresponding accounts.
 
 
-### Main U/S (10 man/day)
+### Main U/S (x man/day)
 
-**(10 man/day)** Design and implement a module to keep track of pool of addresses  
+**(x man/day)** Design and implement a module to keep track of pool of addresses  
 
 
 ## C. BIP-44 
@@ -410,26 +410,26 @@ A few functions in cardano-sl need to now accept which derivation scheme to use
 explicitly.  We ought to trust callers to select the right derivation scheme. 
 
 
-### Main U/S ( man/day)
+### Main U/S (x man/day)
 
-**(3 man/day)** Design module to which implement (ed25519)BIP-44 toolset to derive, sign with and verify keys  
+**(x man/day)** Design module to which implement (ed25519)BIP-44 toolset to derive, sign with and verify keys  
 　　　　　　　　　　　　　　|   
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
-**(10 man/day)** Implement (ed25519)BIP-44 module according to previous design
+**(x man/day)** Implement (ed25519)BIP-44 module according to previous design
 
 
 ## D. External Wallet / Fully Owned Wallet Unification
 
-**(5 man/day)** Extend wallet definition to support Icarus' addresses.  
+**(x man/day)** Extend wallet definition to support Icarus' addresses.  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
-**(2 man/day)** Allow creation and validation of unsigned transaction for normal wallets.  
+**(x man/day)** Allow creation and validation of unsigned transaction for normal wallets.  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　|  
 　　　　　　　　　　　　　　v  
-**(10 man/day)** Support restoration of Icarus' style wallets alongside classic wallets.
+**(x man/day)** Support restoration of Icarus' style wallets alongside classic wallets.
 
 
 # Annexes
