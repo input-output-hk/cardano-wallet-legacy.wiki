@@ -14,39 +14,39 @@
 ## Cardano Address
                                                                                                                                                                                                  
 ```
-+---------------------------------------------------------------------+
-|         Base-58 Encoded CBOR-Serialized Object with CRC*            |
-|                                                                     |
-| DdzFFzCqrhstiVdBdYEAmpLPtSWxFYy...rYcBLq29xJD4xZw16REKyhJC9PFGgPSbX |
-|                                                                     |
-+---------------------------------------------------------------------+
-                                  |
-                                  |
-                                  v
-+------------------------------------------------------------------------+
-|   Address Root  |    Address Attributes   |          AddrType          |
-|                 |                         |                            |
-| Hash (224 bits) | Der. Path* + Stake + NM | PubKey | (Script) | Redeem |
-|                 |   (open for extension)  |    (open for extension)    |
-+------------------------------------------------------------------------+
++--------------------------------------------------------------------------------+
+|              Base-58 Encoded CBOR-Serialized Object with CRC*                  |
+|                                                                                |
+|      DdzFFzCqrhstiVdBdYEAmpLPtSWxFYy...rYcBLq29xJD4xZw16REKyhJC9PFGgPSbX       |
+|                                                                                |
++--------------------------------------------------------------------------------+
+                                    |
+                                    |
+                                    v
++--------------------------------------------------------------------------------+
+|     Address Root    |     Address Attributes    |           AddrType           |
+|                     |                           |                              |
+|   Hash (224 bits)   |  Der. Path* + Stake + NM  |  PubKey | (Script) | Redeem  | 
+|                     |    (open for extension)   |     (open for extension)     |
++--------------------------------------------------------------------------------+
              |                 |                                           
-             |                 |   +----------------------------------+   
-             v                 |   |        Derivation Path           |   
-+---------------------------+  |-->|                                  |   
-|  SHA3-256 >> Blake2b_224  |  |   | ChaChaPoly* AccountIx/AddressIx  |   
-|                           |  |   +----------------------------------+   
+             |                 |     +----------------------------------+   
+             v                 |     |        Derivation Path           |   
++---------------------------+  |---->|                                  |   
+|  SHA3-256 >> Blake2b_224  |  |     | ChaChaPoly* AccountIx/AddressIx  |   
+|                           |  |     +----------------------------------+   
 |  -AddrType                |  |                                          
-|  -ASD* (~AddrType+PubKey) |  |   +----------------------------------+   
-|  -Address Attributes      |  |   |       Stake Distribution         |   
-+---------------------------+  |   |                                  |   
-                               |-->|  BootstrapEra | (Single | Multi) |   
-                               |   +----------------------------------+   
+|  -ASD* (~AddrType+PubKey) |  |     +----------------------------------+   
+|  -Address Attributes      |  |     |       Stake Distribution         |   
++---------------------------+  |     |                                  |   
+                               |---->|  BootstrapEra | (Single | Multi) |   
+                               |     +----------------------------------+   
                                |                                          
-                               |   +----------------------------------+   
-                               |   |          Network Magic           |   
-                               |-->|                                  |   
-                                   | Addr Discr: MainNet vs TestNet   |   
-                                   +----------------------------------+   
+                               |     +----------------------------------+   
+                               |     |          Network Magic           |   
+                               |---->|                                  |   
+                                     | Addr Discr: MainNet vs TestNet   |   
+                                     +----------------------------------+   
 
 ```
 <p align="center"><small>Fig 1.</small></p>
@@ -79,32 +79,32 @@ known.
 
 
 ```
-+-------------------------------------------------------------------------+
-|      BIP-39 Encoded 128 bits Seed with CRC a.k.a 12 Mnemonic Words      |
-|                                                                         |
-| squirrel material silly twice direct ... razor become junk kingdom flee |
-|                                          +                              |
-|                               Base58-Encoded Passphrase                 |
-|                                                                         |
-+-------------------------------------------------------------------------+
++--------------------------------------------------------------------------------+
+|         BIP-39 Encoded 128 bits Seed with CRC a.k.a 12 Mnemonic Words          |
+|                                                                                |
+|    squirrel material silly twice direct ... razor become junk kingdom flee     |
+|                                       +                                        |
+|                            Base58-Encoded Passphrase                           |
+|                                                                                |
++--------------------------------------------------------------------------------+
               |                                                     
               |                                                    
               v                                                     
-+--------------------------+   +-----------------------+
-|    Wallet Private Key    |-->|   Wallet Public Key   |
-+--------------------------+   +-----------------------+
++--------------------------+    +-----------------------+
+|    Wallet Private Key    |--->|   Wallet Public Key   |
++--------------------------+    +-----------------------+
               |                                            
               | (+ passphrase)                                          
               v                                            
-+--------------------------+   +-----------------------+
-|   Account Private Key    |-->|   Account Public Key  |
-+--------------------------+   +-----------------------+
++--------------------------+    +-----------------------+
+|   Account Private Key    |--->|   Account Public Key  |
++--------------------------+    +-----------------------+
               |                                            
               | (+ passphrase)                                            
               v                                            
-+--------------------------+   +-----------------------+
-|   Address Private Key    |-->|   Address Public Key  |
-+--------------------------+   +-----------------------+
++--------------------------+    +-----------------------+
+|   Address Private Key    |--->|   Address Public Key  |
++--------------------------+    +-----------------------+
 ```
 <p align="center"><small>Fig 2.</small></p>
 
@@ -182,7 +182,7 @@ When a transaction is verified by a node, the node compares the transaction's
 witness public key with the address it takes funds from by comparing it with
 the address' root.  They should match. 
 
-# Ed25519-BIP-44 
+# Ed25519 BIP-44 
 
 ## Motivation 
 
@@ -236,13 +236,13 @@ implementation along the way. We then end up with two kind of Cardano
 addresses:
 
 
-| Address V1 (Initial)                                     | Address V2 (Icarus / Yoroi)                             |
+| Address V1 (Classic)                                     | Address V2 (Icarus)                                     |
 | ---                                                      | ---                                                     |
 | Uses ed25519@V1 (buggy) curve impl for derivation        | Uses ed25519@V2 curve impl for derivation               |
 | Has a derivation path attribute                          | Has no derivation path attribute                        |
 | New address indexes are random                           | New address indexes are sequential                      |
 | Need root private key and passphrase to create addresses | Need only parent account public key to create addresses |
-| Root keys are obtained from 12-word mnemonic phrases     | Root keys are obtained from 15-word mnemonic phrases    | 
+| Root keys are obtained from 12-word mnemonic phrases     | Root keys are obtained from 15-word mnemonic phrases    |
 
 Although the idea behind the BIP-44 protocol is to be able to have the wallet
 working in a mode where the wallet doesn't know about the private keys, we still 
@@ -278,7 +278,7 @@ performances.
 ## Operations
 
 Operations stated above need to work with both classic addresses and the new
-derivation schemes.  Let's see what are the implications of introducing
+derivation schemes. Let's see what are the implications of introducing
 addresses à la BIP-44 for each of them
 
 
@@ -333,17 +333,12 @@ without any change here.
 
 # Milestones
 
-## Requirements
+## Naming Conventions
 
-1. - [ ] New `Address` _mustn't_ have any `derivationPath` payload.
-1. - [ ] The API _must_ support creation and restoration of wallets from a list of public keys.
-1. - [ ] The API _must_ support creation and restoration of wallets with 15-word mnemonic phrases. These wallets are assumed to use the new address derivation scheme.
-1. - [ ] Wallets _mustn't_ use hybrid address schemes. A wallet is either using the classic scheme or the new one.
-1. - [ ] Wallets created from Yoroi _must_ be compatible with Cardano Wallet.
-1. - [ ] Wallets created from Daedalus _must_ be compatible with Cardano Wallet.
-1. - [ ] `Address` underlying structure _shouldn't_ be modified.
-1. - [ ] Wallets created from Cardano Wallet _can_ be compatible wit Yoroi and Daedalus (modulo which address scheme they use).
-1. - [ ] Address pool gap _may_ be part of a wallet definition, defaulting to 20.
+- We'll refer to current wallets using the random derivation scheme as _"Random Wallets"_, abbreviated R. Wallets
+- We'll refer to wallets using the new sequential derivation scheme as _"Sequential Wallets"_, abbreviated S. Wallets
+- We'll refer to wallets which own and manage their private key as _"Fully Owned Wallets"_, abbreviated F.O. wallets.
+- We'll refer to wallets which delegate their private key management as _"Externally Owned Wallets"_, abbreviated E.O. Wallets.
 
 ## Estimation
 
@@ -358,78 +353,174 @@ wallet team anyway.
 
 This makes schedule a bit hard to establish in practice.
 
-## A. Finalize Hardware Wallets Implementation
+## Requirements
 
-Before moving on to anything, there are a few gotchas we need to tackle related
-to the hardware wallets. This includes cleaning up a few things from wallet-new
-types but also define a proper structure to host external wallets. We may want
-to define the `addressGap` at the wallet level and remove anything unecessary
-(like the spending password and corresponding update date). 
+In the long-run, we intend to support the followings:
 
-### Main U/S (x man/day)
-
-**(x man/day)** Review and Design API for external wallets  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(x man/day)** Stub handlers with dummy implementation   
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(x man/day)** Implement / Review creation of external wallets from a list of public keys  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(x man/day)** Implement / Review creation and validation of unsigned transactions for external wallets  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(x man/day)** Implement / Review restoration of external wallets
+|                | Address Derivation Style | Private Keys Ownership | Created / Restored From |
+| ---            | ---                      | ---                    | ---                     |
+| E.O.S. Wallets | Sequential               | No  (External)         | Accounts Public Keys    |
+| F.O.S. Wallets | Sequential               | Yes (Keystore)         | 15-word Mnemonic        |
+| F.O.R. Wallets | Random                   | Yes (Keystore)         | 12-word Mnemonic        |
 
 
-## B. Address Pool Algorithm
-
-In order to answer the `isOurs` question, we would require to track addresses
-in pool with respect of some gap. The corresponding algorithm is described as
-part of BIP-44
-(https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki#account-discovery)
-and Vincent's refinement document.  This module can be fairly agnostic to what
-the derivation scheme is and can be provided with the derivation functions and
-gam limit. It's really about applying the algorithm and defining some sort of
-in-memory structure to track addresses and their corresponding accounts.
+> Total Estimate: **73 points**
 
 
-### Main U/S (x man/day)
+## A. We Can Create E.O.S. Wallets (9 points)
 
-**(x man/day)** Design and implement a module to keep track of pool of addresses  
+#### Review & Extend Existing API & Handlers (3 points)
 
+1. - [ ] The API _must_ support 'Create' operation on E.O.S Wallets.
+2. - [ ] Address Pool Gap _may_ be configurable per E.O.S Wallets at the API-level.
 
-## C. BIP-44 
+#### Public Key Storage (1 point)
 
-A few functions in cardano-sl need to now accept which derivation scheme to use
-explicitly.  We ought to trust callers to select the right derivation scheme. 
+3. - [ ] Account Public Keys of E.O.S Wallets _may_ be stored in a publicly available location.
 
+#### Testing Framework Foundation (5 points)
 
-### Main U/S (x man/day)
-
-**(x man/day)** Design module to which implement (ed25519)BIP-44 toolset to derive, sign with and verify keys  
-　　　　　　　　　　　　　　|   
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(x man/day)** Implement (ed25519)BIP-44 module according to previous design
+4. - [ ] Creation of E.O.S Wallets _should_ be tested and covered in CI.
+5. - [ ] Foundation for testing other CRUD operation _should_ be present 
 
 
-## D. External Wallet / Fully Owned Wallet Unification
 
-**(x man/day)** Extend wallet definition to support Icarus' addresses.  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(x man/day)** Allow creation and validation of unsigned transaction for normal wallets.  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(x man/day)** Support restoration of Icarus' style wallets alongside classic wallets.
+## B. We Can Sign Transaction Externally for E.O.S. Wallets (8 points)
+
+#### Review & Adapt Existing API & Handlers (3 points)
+
+1. - [ ] The API _must_ support creation of unsigned transactions for E.O Wallets
+2. - [ ] The API _must_ support creation of unsigned transactions for F.O Wallets
+
+
+#### Manual Testing With Yoroi (5 points)
+
+3. - [ ] Transactions signed externally using private keys from a Yoroi's wallet _must_ be observable on Yoroi
+
+
+## C. We Can Derive New Sequential Addresses For E.O.S Wallets (5 points)
+
+#### BIP-44 Utils Part I: Module Skeleton & Public Derivations (3 points)
+
+1. - [ ] `cardano-wallet` _should_ provide a new module to host BIP-44 related utils.
+2. - [ ] The module from C.1 _must_ provide utils to perform account public key child derivation.
+3. - [ ] The module from C.1 _must_ have golden tests (This requirement may be refined when tackling the issue)
+4. - [ ] The module from C.1. _may_ have extra property tests (This requirement may be refined when tackling the issue)
+
+#### API Endpoint For Addresses à la BIP-44 (2 points)
+
+5. - [ ] The API `must` support creation of new addresses for E.O.S. Wallets
+
+
+## D. We Can Keep Track of E.O.S. Wallets When Applying Blocks (15 points)
+
+#### Address Pool Module (8 points)
+
+Here, we are looking for a module which can keep track of address pools and answer the question:
+
+```hs
+isOurs: Address -> Maybe (WalletId, AccountId) 
+```
+
+This can be achieve in various way but a few pointers:
+
+- We can have an opaque `AddressPool` types which is implemented behind the scene as some specific 
+  data-structure (like a `Map`); managing this structure is what the module does.
+
+- How to generate new items should be provided to the module (ideally, the module doesn't know about addresses).
+
+- We should have a way to initialize the module from a list of items to track.
+
+
+1. - [ ] `cardano-wallet` _should_ provide a new module to host Address Discovery utils as explained in BIP-44.
+2. - [ ] The module from D.1 _should_ provide an abstract and self-contained API.
+3. - [ ] The module from D.1 _must_ have property tests (This requiement may be refined when tackling the issue).
+
+
+#### Review Prefiltering (5 points)
+
+4. - [ ] Addresses derived sequentially _can_ be identified during pre-filtering
+5. - [ ] Addresses derived randomly _must_ still be identifiable during pre-filtering
+6. - [ ] Pre-filtering _may_ make use of the module from D.1
+
+
+#### Manual Testing With Yoroi (2 points)
+
+7. - [ ] Transaction created from Yoroi _must_ be processed by Cardano wallets (provided wallets are the same)
+
+## E. We Can Read, Update, Delete & List E.O.S. Wallets (4 points)
+
+#### Finalize CRUD operations for E.O.S Wallets (2 points)
+
+1. - [ ] The API _must_ support 'Read' operation on E.O.S. Wallets.
+2. - [ ] The API _must_ support 'Update' operation on E.O.S. Wallets.
+3. - [ ] The API _must_ support 'Delete' operation on E.O.S. Wallets.
+4. - [ ] The 'Update' operation from E.2 _may_ act upon the followings: name, assurance level, address gap.
+
+
+#### Finalize CRUD operations for accounts of E.O.S. Wallets (2 points)
+
+5. - [ ] The API _must_ support addition of new accounts to E.O.S Wallets.
+6. - [ ] The API _must_ support removal of existing accounts to E.O.S. Wallets.
+
+
+## F. We Can Restore E.O.S Wallets (8 points)
+
+#### Abstract away steps related to account discovery in the restoration procedure (5 points)
+
+1. - [ ] Restoration _should_ work regardless of the derivation scheme being used.
+2. - [ ] Module from D.1 _can_ help abstracting away account discovery.
+
+#### Manual Testing With Yoroi (3 points)
+
+3. - [ ] E.O.S. Wallets created from Yoroi `must` be restorable by Cardano.
+4. - [ ] Restoration of E.O.S. Wallets _should_ be comparable (within an order of magnitude) in time and memory to F.O.R. Wallets.
+
+
+## G. We Can Create, Read, Update, Delete & List F.O.S Wallets (14 points)
+
+#### BIP-44 Utils Part II: Hardened Derivations (2 points)
+
+1. - [ ] The module from C.1 _must_ provide utils to perform sequential child derivation of root private keys.
+2. - [ ] The module from C.1 _must_ provide utils to perform sequential child derivation of account private keys.
+3. - [ ] The module from C.1 _must_ provide utils to perform public key derivation from private keys.
+
+#### Extend API and F.O. Wallets Definition to Support Derivation Scheme à la BIP-44 (2 points)
+
+4. - [ ] The API _must_ support creation of F.O. Wallets using 15-word mnemonic. 
+5. - [ ] F.O. Wallets created or restored with 15-word mnemonic _must_ be F.O.S. Wallets (and vice-versa).
+6. - [ ] The API _must_ still support creation of F.O. Wallets using 12-word mnemonic.
+7. - [ ] F.O. Wallets created or restored with 12-word mnemonic _must_ be F.O.R. Wallets (and vice-versa).
+
+#### Review Addresses & Accounts Creation (2 points)
+
+8. - [ ] Derivation of new addresses _must_ be done according to the underlying wallet's scheme.
+9. - [ ] Creation of new accounts _must_ be done according to the underlying wallet's scheme.
+
+#### Review Transaction Signing (5 points) 
+
+10. - [ ] Transaction signing _must_ be done according to the underlying wallet's scheme.
+11. - [ ] Testing _should_ be extended to control that nodes can validate (or not) transactions made using both schemes 
+
+#### Extend Testing to Support Both Derivation Schemes (5 points)
+
+11. - [ ] Unit Tests _should_ be extended to include tests for F.O.S. Wallets
+
+
+## H. We Can Keep Track of F.O.S Wallets When Applying Blocks (5 points)
+
+#### Review Block Pre-filtering for F.O. Wallets
+
+1. - [ ] Pre-filtering _must_ work regardless of the wallet's scheme and origin.
+
+## I. We Can Restore F.O.S Wallets (5 points)
+
+#### Review F.O. Wallets Restoration (5 points)
+
+1. - [ ] The API _must_ support restoration of F.O. Wallets using 15-word mnemonic.
+2. - [ ] The API _must_ still support restoration of F.O. Wallets using 12-word mnemonic.
+3. - [ ] Restoration of F.O.S. Wallets _should_ be comparable (within an order of magnitude) in time and memory to F.O.R. Wallets.
+4. - [ ] Restoration of F.O.S. Wallets _may_ piggy-back on restoration of E.O.S. Wallets.
 
 
 # Annexes
