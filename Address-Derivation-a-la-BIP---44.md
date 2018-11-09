@@ -385,7 +385,7 @@ In the long-run, we intend to support the followings:
 
 
 
-## B. We Can Sign Transaction Externally for E.O.S. Wallets (8 points)
+## B. We Can Sign Transaction Externally for E.O.S. Wallets (8 points)  
 
 #### Review & Adapt Existing API & Handlers (3 points)
 
@@ -398,7 +398,7 @@ In the long-run, we intend to support the followings:
 3. - [ ] Transactions signed externally using private keys from a Yoroi's wallet _must_ be observable on Yoroi
 
 
-## C. We Can Derive New Sequential Addresses For E.O.S Wallets (5 points)
+## C. We Can Derive New Sequential Addresses For E.O.S Wallets (5 points) 
 
 #### BIP-44 Utils Part I: Module Skeleton & Public Derivations (3 points)
 
@@ -412,25 +412,9 @@ In the long-run, we intend to support the followings:
 5. - [ ] The API `must` support creation of new addresses for E.O.S. Wallets
 
 
-## D. We Can Keep Track of E.O.S. Wallets When Applying Blocks (15 points)
+## D. We Can Keep Track of E.O.S. Wallets When Applying Blocks (15 points) 
 
 #### Address Pool Module (8 points)
-
-Here, we are looking for a module which can keep track of address pools and answer the question:
-
-```hs
-isOurs: Address -> Maybe (WalletId, AccountId) 
-```
-
-This can be achieve in various way but a few pointers:
-
-- We can have an opaque `AddressPool` types which is implemented behind the scene as some specific 
-  data-structure (like a `Map`); managing this structure is what the module does.
-
-- How to generate new items should be provided to the module (ideally, the module doesn't know about addresses).
-
-- We should have a way to initialize the module from a list of items to track.
-
 
 1. - [ ] `cardano-wallet` _should_ provide a new module to host Address Discovery utils as explained in BIP-44.
 2. - [ ] The module from D.1 _should_ provide an abstract and self-contained API.
@@ -448,7 +432,7 @@ This can be achieve in various way but a few pointers:
 
 7. - [ ] Transaction created from Yoroi _must_ be processed by Cardano wallets (provided wallets are the same)
 
-## E. We Can Read, Update, Delete & List E.O.S. Wallets (4 points)
+## E. We Can Read, Update, Delete & List E.O.S. Wallets (4 points) 
 
 #### Finalize CRUD operations for E.O.S Wallets (2 points)
 
@@ -464,7 +448,7 @@ This can be achieve in various way but a few pointers:
 6. - [ ] The API _must_ support removal of existing accounts to E.O.S. Wallets.
 
 
-## F. We Can Restore E.O.S Wallets (8 points)
+## F. We Can Restore E.O.S Wallets (8 points) 
 
 #### Abstract away steps related to account discovery in the restoration procedure (5 points)
 
@@ -477,7 +461,7 @@ This can be achieve in various way but a few pointers:
 4. - [ ] Restoration of E.O.S. Wallets _should_ be comparable (within an order of magnitude) in time and memory to F.O.R. Wallets.
 
 
-## G. We Can Create, Read, Update, Delete & List F.O.S Wallets (14 points)
+## G. We Can Create, Read, Update, Delete & List F.O.S Wallets (14 points) 
 
 #### BIP-44 Utils Part II: Hardened Derivations (2 points)
 
@@ -487,10 +471,11 @@ This can be achieve in various way but a few pointers:
 
 #### Extend API and F.O. Wallets Definition to Support Derivation Scheme à la BIP-44 (2 points)
 
-4. - [ ] The API _must_ support creation of F.O. Wallets using 15-word mnemonic. 
-5. - [ ] F.O. Wallets created or restored with 15-word mnemonic _must_ be F.O.S. Wallets (and vice-versa).
-6. - [ ] The API _must_ still support creation of F.O. Wallets using 12-word mnemonic.
-7. - [ ] F.O. Wallets created or restored with 12-word mnemonic _must_ be F.O.R. Wallets (and vice-versa).
+4. - [ ] The API _must_ support creation of F.O. Wallets using mnemonic with any compatible number of words within a fixed range.
+5. - [ ] F.O.R Wallets _must_ still be created or restored from 12-word mnemonic.
+6. - [ ] The API _must_ provide a way to distinguish F.O.S from F.O.R. wallets apart from the mnemonic length.
+7. - [ ] The API _should_ support mnemonic passphrase encryption for F.O.S. wallets
+
 
 #### Review Addresses & Accounts Creation (2 points)
 
@@ -507,18 +492,18 @@ This can be achieve in various way but a few pointers:
 11. - [ ] Unit Tests _should_ be extended to include tests for F.O.S. Wallets
 
 
-## H. We Can Keep Track of F.O.S Wallets When Applying Blocks (5 points)
+## H. We Can Keep Track of F.O.S Wallets When Applying Blocks (5 points) 
 
 #### Review Block Pre-filtering for F.O. Wallets
 
 1. - [ ] Pre-filtering _must_ work regardless of the wallet's scheme and origin.
 
-## I. We Can Restore F.O.S Wallets (5 points)
+## I. We Can Restore F.O.S Wallets (5 points) 
 
 #### Review F.O. Wallets Restoration (5 points)
 
-1. - [ ] The API _must_ support restoration of F.O. Wallets using 15-word mnemonic.
-2. - [ ] The API _must_ still support restoration of F.O. Wallets using 12-word mnemonic.
+1. - [ ] The API _must_ support restoration of F.O. Wallets using mnemonic with any compatible number of words within a fixed range and a passphrase.
+2. - [ ] The API _must_ still support restoration of F.O. Wallets using 12-word mnemonic without passphrase.
 3. - [ ] Restoration of F.O.S. Wallets _should_ be comparable (within an order of magnitude) in time and memory to F.O.R. Wallets.
 4. - [ ] Restoration of F.O.S. Wallets _may_ piggy-back on restoration of E.O.S. Wallets.
 
