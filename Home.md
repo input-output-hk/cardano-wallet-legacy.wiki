@@ -13,6 +13,10 @@ See: https://github.com/orgs/input-output-hk/teams/wallet-backend
 - [Wallet Decoupling](Wallet-Decoupling)
 - [Address Derivation à la BIP-44](Address-Derivation-a-la-BIP---44)
 
+### Knowledge Base
+
+- [Relating the Wallet Specification to Cardano](Relating-the-Wallet-Specification-to-Cardano)
+
 ### Development Process
 
 FIXME: Write down guidelines and dev processes followed by the wallet team.
