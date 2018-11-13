@@ -333,27 +333,10 @@ without any change here.
 
 # Milestones
 
-## Naming Conventions
-
 - We'll refer to current wallets using the random derivation scheme as _"Random Wallets"_, abbreviated R. Wallets
 - We'll refer to wallets using the new sequential derivation scheme as _"Sequential Wallets"_, abbreviated S. Wallets
 - We'll refer to wallets which own and manage their private key as _"Fully Owned Wallets"_, abbreviated F.O. wallets.
 - We'll refer to wallets which delegate their private key management as _"Externally Owned Wallets"_, abbreviated E.O. Wallets.
-
-## Estimation
-
-Here under are given some rough time estimation in man/day. Please acknowledge
-that those are purely informative and might be adjusted as we refine the
-underlying stories.
-
-Also, note that from an historical experience, the wallet team isn't usually
-able to work 100% on tasks as various issues and requests pops in during
-development not necessarily related to the wallet but that get tackled by the
-wallet team anyway.
-
-This makes schedule a bit hard to establish in practice.
-
-## Requirements
 
 In the long-run, we intend to support the followings:
 
@@ -365,7 +348,6 @@ In the long-run, we intend to support the followings:
 
 
 > Total Estimate: **73 points**
-
 
 ## A. We Can Create E.O.S. Wallets (9 points)
 

@@ -194,196 +194,100 @@ the Node <-> Node protocol in order to submit transactions.
 1. - [ ] The Wallet _may_ run on the same machine as the node; this becomes a `must` if the node doesn't implement any monitoring API for NTP.
 1. - [ ] The Wallet _may not_ forward any supervision commands to nodes.
 
+> Total Estimate: ** points**
 
-## Estimation
+## A. We Can Build, Test & Work on Cardano-Wallet in a Dedicated Repository (14 points)
 
-Here under are given some **rough time estimation** in _man/day_. Please
-acknowledge that those are purely informative and might be adjusted as we
-refine the underlying stories. 
+#### Transfer Existing Code From `cardano-sl` to a New Repository (2 points)
 
-Also, note that from an historical experience, the wallet team isn't usually
-able to work 100% on tasks as various issues and requests pops in during
-development not necessarily related to the wallet but that get tackled by the
-wallet team anyway.
-
-This makes schedule a bit hard to establish in practice.
+1. - [ ] We _should_ extract `wallet-new` from `cardano-sl` into its own repository `cardano-wallet`.
+2. - [ ] We _should_ define a `stack.yaml` file allowing developers to easily build the project locally.
+3. - [ ] We _may_ restructure the `.cabal` file to accomodate the new structure.
 
 
-## A. Organization structure
+#### Experiment With Travis CI (5 points)
 
-In order to have proper decoupling and _experiment_ a lightweight development process and set of tools, 
-we will isolate the `wallet-new` code from the cardano codebase. The wallet may still import some 
-packages from the cardano-sl suite, but will evolve in a different repository itself. We will try to reduce
-part of this code coupling as we go but that's more accessory. 
-
-This will hopefully increase productivity of the wallet team and in the long-term, makes the separation between
-node and wallet clearer.
-
-### Main U/S (6-7 man/day)
-
-**(5 man/day)** Setup an infrastructure to build and test wallet code inside its own repo    
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(1-2 man/day)** Transfer existing code 'wallet-new' to this new repository, and have it built there  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-_(Bonus) Clean-up and review build and test procedures to be more tailored to the wallet_  
+4. - [ ] We _should_ understand how to setup Travis-CI for cardano-wallet.
+5. - [ ] We _should_ have 'regular' CI times under an hour.
+6. - [ ] We _should_ build `cardano-wallet` sources, and run tests in CI.
+7. - [ ] We _should_ run `hlint` in CI.
+8. - [ ] We _may_ run `weeder` in CI.
 
 
-## B. Node Monitoring / Management API(s) 
+#### Experiment With Coveralls (2 points)
 
-We have two options here:
+9. - [ ] We _may_ integrate the CI with coveralls.io and have coverage reports available 
+10. - [ ] We _may_ display code coverage on the README and monitor it
 
-- Roll a new (small) API covering current needs and leaving room for future improvements.  
+#### Finalize CI & `cardano-wallet` Repository Setup (5 points)
 
-  | Pros                                  | Cons                                        |
-  | ---                                   | ---                                         |
-  | New cleaner design and implementation | Design phase (small, but still taking time) |
-  |                                       | Integration slightly harder                 |
-
-- Just move the existing API onto a node.   
-
-  | Pros                                       | Cons                                                  |
-  | ---                                        | ---                                                   |
-  | Time, almost immediate                     | Keep the Byron version, just move it from a place to another |
-  | Seamless integration with the current code |                                                       |
-
-> NOTE  
-> Authentication will be done via x509 certificates, following the same scheme currently used
-> by the wallet. Both the node and the wallet will be running an HTTP server with their own
-> certificates signed by a common authority. 
+11. - [ ] We _should_ have a complete pipeline setup and ready for development
+12. - [ ] We _may_ document the CI steps and setup in the Wiki
+13. - [ ] We _may_ cache builds of stack LTS 
+14. - [ ] We _may_ cache builds of cardano-sl
+15. - [ ] We _may_ build the Swagger / Redoc API documentation in CI & publish it to gh-pages.
 
 
-### Main U/S (19 man/day)
 
-**(1 man/day)** Define the Node Monitoring & Node Management API(s) via Swagger  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(15 man/day)** Implement the API(s) on the node's side and have them started with it  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(3 man/day)** Integrate the Wallet with its Node's API for backward-compatibility  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-_(Bonus) Extend this API with more elements and / or actions_
+## B. `cardano-sl` Nodes Can Start an HTTP Server & Provide a Monitoring API (17 points)
+
+#### Define The Node Monitoring & Node Management API(s) (1 point)
+
+1. [ ] There _must_ be a Servant API representing the Node Monitoring & Management API
+2. [ ] The type from `B.1.` _must_ be convertible to Swagger
+3. [ ] The type from `B.1.` _should_ be defined outside of `cardano-wallet`, on `cardano-sl`.
 
 
-## C. Transaction Submission via current Node-To-Node protocol
+#### Implement the API(s) on The Node's End (8 points)
 
-The Wallet should implement part of the current Node-To-Node protocol in order to submit 
-transactions. Note that this could (ought to) be abstracted away in a "submitter" interface
-which could give birth later on to a Node <-> Submitter dedicated protocol. 
-
-This shouldn't be too complicated, especially with the Wallet being written in Haskell: we
-can leverage most of the types, serialization methods and utils already defined in `networking`
-and `infra` to implement the protocol. 
-
-Part of this milestone may concern the design of such protocol, alongside the Haskell team
-working on this. 
-
-### Main U/S **(38-41 man/day)**
-
-**(10 man/day)** Comprehend and integrate with (part of) the Node-To-Node protocol to submit transactions  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(3 man/day)** Clearly identify current areas where transactions are submitted / resubmitted  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(5 man/day)** Design a protocol-neutral interface which abstract transactions submission away  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(15 man/day)** Implement the interface by using the current Node-To-Node protocol  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(8 man/day)** Replace current direct usage of the diffusion layer by the interface above  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-(Bonus) Design a Node <-> Submitter dedicated protocol with the design team  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-(Bonus) Implement the aforementioned interface using this new Node <-> Submitter protocol
+4. [ ] Handlers corresponding to the API defined in `B.1.` _must_ be implemented 
+5. [ ] There _mustn't_ be any dependencies from `cardano-sl` -> `cardano-wallet` introduced in B.4.
 
 
-## D. Node <-> Consumer protocol 
+#### Start HTTP Server & Serve Implement API on The Node's End (5 points)
 
-The Node should be able to receive blocks and derive states from those blocks
-using the existing Node <-> Node protocol. Again, this part ought to be
-abstracted away in a "consumer" interface which will be implemented _at some
-point_ using the Node <-> Consumer protocol.
-
-Part of this milestone will be dedicated to designing and specifying this new protocol in CDDL
-but only at a later stage. 
-
-
-### Main U/S (48 man/day)
-
-**(8 man/day)** Comprehend and integrate with (part of) the Node-To-Node protocol to receive blocks  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(5 man/day)** Design a protocol-neutral interface to receive blocks, command a switch to fork, get an initial state, get current state    
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(20 man/day)** Implement the interface by using the current Node-To-Node protocol  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-**(15 man/day)** Replace current BListener and NodeStateAdaptor usage by usage of the aforementioned interface  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-(Bonus) Sync-up on the Node <-> Consumer protocol, and possibly revisit the Wallet inner interface  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　|  
-　　　　　　　　　　　　　　v  
-(Bonus) Once ready, implement the Wallet interface using the Node <-> Consumer protocol  
+6. [ ] Nodes _must_ host an HTTP(s) server to serve the API defined in B.1.
+7. [ ] The server started in `B.6.` _must_ be as powerful as the current wallet server (i.e. TLS, client cert validation, HTTP/2.0 support).
+8. [ ] Nodes' CLI _should_ be extended to support passing options to the server from `B.6.`.
+9. [ ] CLI Options _should_ define a `--tlsca` and `--tlscert` to pass TLS certificates to the server.
+10. [ ] CLI Options _may_ define a `--no-client-auth` to disable client certificate verification.
+11. [ ] CLI Options _may_ define a `--no-tls` to completely disable TLS, in which case, certs aren't required.
 
 
-## E. Deadalus & Operational Impacts
+#### Integrate the Wallet to Use the Node's API (3 points)
 
-One aspect that we shouldn't overlook as well is whatever consequences on
-Daedalus and the installation procedure. Decoupling the wallet at the process
-level means that not one but two services now needs to be started when starting
-Deadalus. And for the same reasons it doesn't make much sense for the Wallet to
-convey process management commands to the nodes, it shouldn't be under the
-Wallet's responsibility to start its underlying node either.
+12. [ ] `cardano-wallet` backward-compatible node monitoring API _should_ solely rely on a Node's API and relay requests through HTTP(s) to the node
+13. [ ] We _may_ define a Haskell client to easily talk to the Node API from `cardano-wallet`
 
-The exact tasks breakdown should be done involving people from Daedalus and
-DevOps. Note that some choices in the stories above may be influenced by
-actions decided here. Ideally, we want to minimize the efforts for Daedalus as
-for any clients already integrated with the wallet. It's not unrealistic to
-have some extra wiring in the current cardano's launcher and have a rather
-seamless transition for clients.
 
-### Main U/S
+## C. We Can Submit Transactions to a Node Over The Network Using The Current Protocol
 
-_TODO: To be Discussed with Daedalus & DevOps_
+#### Comprehend & Integrate With (Part of) The Node-To-Node Protocol to Submit Transactions (8 points)
 
-## Some remarks
+#### Clearly Identify Current Areas Where Transactions Are Submitted / Resubmitted  (3 points)
 
-By tackling all items not listed as _Bonus_, we will have fully decoupled the
-wallet from the current node. Note that the Wallet will only be compatible with
-nodes that implement the _current_ Node <-> Node protocol as well as the
-monitoring and managements API (though accessory, we only intend to maintain
-this weak coupling for a few release until users have transitioned). 
+#### Abstract Away Submission of Transactions (5 points)
 
-Note that, none of the Milestone above really depends on another. So they could
-in theory all be reached simultaneously, in any order. Nevertheless, all of
-them are still needed for a minimal working solution.
+#### Provide an Implementation Using The Node-to-Node Protocol (8 points)
 
-In the meantime, we will have prepared the Wallet to be interfaced with a new
-Node <-> Consumer protocol, and it is not unrealistic to imagine the wallet
-being able to run in different compatibility modes; comprehending one protocol
-or the other. 
+#### Update Existing Code & Submit Transaction Over The Network (3 points)
+
+## D. We Can Consume Blocks From a Node Via The Network Using The Current Protocol
+
+#### Comprehend & Integrate With (Part of) The Node-To-Node Protocol to Receive Blocks (8 points)
+
+#### Abstract Away Receiving Blocks, Fork Switching, Getting Initial & Current State  (8 points)
+
+#### Provide an Implementation Using The Node-to-Node Protocol (13 points)
+
+#### Replace Current BListener and NodeStateAdaptor Usage And Query Information From The Network (13 points)
+
+## E. We Can Start The Wallet as a Dedicated Process (? points)
+
+#### Clean-up Node-Specific Arguments And Options From The CLI (? points)
+
+#### Review CLI, Build & Last Coupling Areas
+
+## F. We Can Receive Blocks From The Network Using Shelley Protocol
+
+TODO.
