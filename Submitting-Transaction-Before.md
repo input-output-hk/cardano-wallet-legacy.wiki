@@ -6,7 +6,7 @@ The corresponding action diagram presented in Fig. 1 shows high level view of en
 are important for understanding submission layer. Other aspects of wallet not contributing to the
 comprehension of the submission mechanism are ommited here.
 
-![Fig. 1. The relation of activate wallet, submission layer and infra](Submitting-transaction-Before/DiagramAction1.png)
+![Fig. 1. The relation of activate wallet, submission layer and infra](Submitting-Transaction-Before/DiagramAction1.png)
 
 `apiServer` takes responsibility for updating infra diffusion when periodically triggered `tick` function returns.
 `_walletSubmission` is part of the passive wallet state and is shared with dedicated submission layer thread that invokes
