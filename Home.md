@@ -6,6 +6,12 @@
 
 See: https://github.com/orgs/input-output-hk/teams/wallet-backend
 
+
+### Development Process
+
+- [Development Process](Development-Process)
+
+
 ### Roadmap 
 
 - ~~[The Great Cleanup](https://iohk.myjetbrains.com/youtrack/issue/CO-372)~~
@@ -13,10 +19,8 @@ See: https://github.com/orgs/input-output-hk/teams/wallet-backend
 - [Wallet Decoupling](Wallet-Decoupling)
 - [Address Derivation à la BIP-44](Address-Derivation-a-la-BIP---44)
 
+
 ### Knowledge Base
 
 - [Relating the Wallet Specification to Cardano](Relating-the-Wallet-Specification-to-Cardano)
-
-### Development Process
-
-FIXME: Write down guidelines and dev processes followed by the wallet team.
+- [Submission Layer (Byron era)](Submitting-Transaction-Before)

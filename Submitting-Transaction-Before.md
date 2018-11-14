@@ -1,4 +1,4 @@
-# Submission layer in wallet-new
+# Submission Layer (Byron era)
 
 When active wallet is instantiated both wallet diffusion and passive wallet are initialized and tracked inside.
 Passive wallet layer comes with API call methods and wallet state. Here, `_walletSubmission` is included.
