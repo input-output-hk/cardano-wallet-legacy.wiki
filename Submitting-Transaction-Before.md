@@ -6,7 +6,7 @@ The corresponding action diagram presented in Fig. 1 shows high level view of en
 are important for understanding submission layer. Other aspects of wallet not contributing to the
 comprehension of the submission mechanism are ommited here.
 
-![Fig. 1. The relation of activate wallet, submission layer and infra](Diagrams/Submission/DiagramAction1.png)
+![Fig. 1. The relation of activate wallet, submission layer and infra](Submitting-transaction-Before/DiagramAction1.png)
 
 `apiServer` takes responsibility for updating infra diffusion when periodically triggered `tick` function returns.
 `_walletSubmission` is part of the passive wallet state and is shared with dedicated submission layer thread that invokes
@@ -17,7 +17,7 @@ communication takes place.
 
 The detailed call flow when `pay` is invoked is presented in Fig. 2.
 
-![Fig. 2. The `pay` API call](Diagrams/Submission/PayCommunicationDiagram1.png)
+![Fig. 2. The `pay` API call](Submitting-Transaction-Before/PayCommunicationDiagram1.png)
 
 Upon `pay` call the transaction is constructed and new pending call updates `_wallets` which constitutes acid state DB.
 If DB updating proves successfull then the result is submitted to `_walletSubmission`. As this data is shared with `SubmissionLayer` thread the periodically
