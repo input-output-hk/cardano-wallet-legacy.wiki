@@ -160,7 +160,7 @@ These states are assigned using Github labels:
 ### Estimation
 
 When discussing a proposal, developers are expected to give an estimate for a
-ticket in terms of points. Points are equal to days. Instead, they represent a
+ticket in terms of points. Points aren't equal to days. Instead, they represent a
 value upon which the team will build a common understanding. 8 points for a
 team might mean 25 days of work; it might mean 2 days for another. 
 
