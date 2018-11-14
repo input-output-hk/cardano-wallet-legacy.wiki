@@ -174,27 +174,9 @@ to the node's queue. In order to fully decouple the wallet, we would need the wa
 the Node <-> Node protocol in order to submit transactions. 
 
 
-
 # Milestones
 
-## Requirements
-
-1. - [ ] The Wallet _mustn't_ make any implementation assumptions about the node it is connected to.
-1. - [ ] The Wallet _mustn't_ have any access to the node's database.
-1. - [ ] The Wallet _must_ have a way to receive new and old blocks from a node.
-1. - [ ] The Wallet _must_ have a way to submit transactions to a node.
-1. - [ ] The Wallet _must_ be able to receive blocks via multiple simultaneous channels (at least two).
-1. - [ ] The Wallet _should_ be compatible with the existing / Byron node.
-1. - [ ] It _should_ be relatively easy to transition from a Byron node to a Shelley node implementing Ouroboros Genesis.
-1. - [ ] The Node _should_ provide an API for process management. 
-1. - [ ] The Node _should_ provide an API for process monitoring.
-1. - [ ] The protocol(s) by which the Wallet receives blocks and submit transactions _should_ be specified in a language-neutral specification document(s).
-1. - [ ] The process management API _should_ be specified in a language-neutral specification document(s).
-1. - [ ] The Wallet _may_ verify some data received by the node (checksums, controlling genesis etc.)
-1. - [ ] The Wallet _may_ run on the same machine as the node; this becomes a `must` if the node doesn't implement any monitoring API for NTP.
-1. - [ ] The Wallet _may not_ forward any supervision commands to nodes.
-
-> Total Estimate: ** points**
+> Total Estimate: **100 + ? points**
 
 ## A. We Can Build, Test & Work on Cardano-Wallet in a Dedicated Repository (14 points)
 
@@ -260,34 +242,61 @@ the Node <-> Node protocol in order to submit transactions.
 13. [ ] We _may_ define a Haskell client to easily talk to the Node API from `cardano-wallet`
 
 
-## C. We Can Submit Transactions to a Node Over The Network Using The Current Protocol
+## C. We Can Submit Transactions to a Node Over The Network Using The Current Protocol (27 points)
 
 #### Comprehend & Integrate With (Part of) The Node-To-Node Protocol to Submit Transactions (8 points)
 
+- 1. [ ] We _must_ understand and document relevant bits of the Node-To-Node Protocol.
+- 2. [ ] We _must_ distinguish clearly what is transmitted "over-the-wire" from what is just plain shared Haskell structures.
+
+
 #### Clearly Identify Current Areas Where Transactions Are Submitted / Resubmitted  (3 points)
+
+- 3. [ ] We _must_ clearly identify and document how transactions are currently submitted to the node
+- 4. [ ] We _must_ identify the remaining steps for the wallet to achieve full decoupling regarding submission.
 
 #### Abstract Away Submission of Transactions (5 points)
 
+- 5. [ ] Bits related to submission of transaction _must_ be abstracted in a protocol-neutral interface.
+- 6. [ ] The interface from `C.5` _mustn't_ expose any protocol related parameters.
+- 7. [ ] It _must_ be possible to emulate the interface from `C.5` using the existing code.
+- 8. [ ] An implementation of `C.7` _may_ be provided as an illustration.
+
 #### Provide an Implementation Using The Node-to-Node Protocol (8 points)
+
+- 9. [ ] `C.5` _must_ be implemented using the Node-to-Node protocol.
+- 10. [ ] The implementation from `C.9` _may_ include integration tests.
 
 #### Update Existing Code & Submit Transaction Over The Network (3 points)
 
-## D. We Can Consume Blocks From a Node Via The Network Using The Current Protocol
+- 11. [ ] Areas identified in `C.3` _must_ make use of the interface in `C.5` using the implementation from `C.9`.
+
+
+## D. We Can Consume Blocks From a Node Via The Network Using The Current Protocol (42)
 
 #### Comprehend & Integrate With (Part of) The Node-To-Node Protocol to Receive Blocks (8 points)
 
+- 1. [ ] We _must_ understand and document relevant bits of the Node-To-Node Protocol.
+- 2. [ ] We _must_ distinguish clearly what is transmitted "over-the-wire" from what is just plain shared Haskell structures.
+
 #### Abstract Away Receiving Blocks, Fork Switching, Getting Initial & Current State  (8 points)
+
+- 3. [ ] Bits related to receiving blocks _must_ be abstracted in a protocol-neutral interface.
+- 4. [ ] The interface from `D.3` _mustn't_ expose any protocol related parameters.
+- 5. [ ] It _must_ be possible to emulate the interface from `D.3` using the existing BListener.
+- 6. [ ] An implementation of `D.5` _may_ be provided as an illustration.
 
 #### Provide an Implementation Using The Node-to-Node Protocol (13 points)
 
+- 7. [ ] `D.3` _must_ be implemented using the Node-to-Node protocol.
+- 8. [ ] The implementation from `D.7` _may_ include integration tests.
+
 #### Replace Current BListener and NodeStateAdaptor Usage And Query Information From The Network (13 points)
+
+- 9. [ ] Areas identified in `D.1` _must_ make use of the interface in `D.3` using the implementation from `D.7`.
 
 ## E. We Can Start The Wallet as a Dedicated Process (? points)
 
 #### Clean-up Node-Specific Arguments And Options From The CLI (? points)
 
-#### Review CLI, Build & Last Coupling Areas
-
-## F. We Can Receive Blocks From The Network Using Shelley Protocol
-
-TODO.
+#### Review CLI, Build & Last Coupling Areas (? points)
