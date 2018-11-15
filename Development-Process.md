@@ -149,7 +149,7 @@ These states are assigned using Github labels:
 4. **(Closed)** Once tickets are closed, they land in this section. Note that
    this is different from _Done_ as a retrospective on the ticket still has to
    occur. Hence, when moving from *In Progress* to *Closed*, developers are
-   expected to also attach a label "RESTROSPECTIVE" which will be remove later
+   expected to also attach a label "RESTROSPECTIVE" which will be removed later
    when the "Consequences" section if discussed and filled in.  Developers are
    free to add a few items in retrospective prior to retrospective meetings to
    help the discussion.
