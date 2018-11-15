@@ -39,7 +39,7 @@ With those meetings, we aim for achieving the following things:
 - Review, discuss and refine new issues that have been "PROPOSED"
 - Review, discuss and refine closed issues that are labelled "RETROSPECTIVE"
 
-The retrospective could possibly give birth to new issues which will be define
+The retrospective could possibly give birth to new issues which will be defined
 outside of the meeting. If an issue is judged too complex it will be skipped
 and moved to another meeting in order to keep the weekly meetings efficient.
 
