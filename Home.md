@@ -20,3 +20,4 @@ See: https://github.com/orgs/input-output-hk/teams/wallet-backend
 
 - [Relating the Wallet Specification to Cardano](Relating-the-Wallet-Specification-to-Cardano)
 - [Submission Layer (Byron era)](Submitting-Transaction-Before)
+- [Cardano UTxO Wallet - Simple Impementation](Cardano-UTxO-Wallet---Simple-Implementation)
