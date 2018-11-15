@@ -63,7 +63,7 @@ decisions taken throughout the project's life.
 ### ADR Structure
 
 The [default GitHub's issue
-template](https://github.com/input-output-hk/cardano-wallet/blob/develop/ISSUE_TEMPLATE.md)
+template](https://github.com/input-output-hk/cardano-wallet/blob/develop/.github/ISSUE_TEMPLATE/adr.md)
 defines the structure for an ADR. This outlines the following sections:
 
 ##### Context
