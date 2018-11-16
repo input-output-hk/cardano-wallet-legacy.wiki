@@ -1,6 +1,6 @@
 # Relating the Wallet Specification to Cardano
 
-This document is pinned to these versions of the Cardano code and Wallet Spec:
+This document is pinned to these versions of the Cardano code and [Wallet Spec](https://cardanodocs.com/files/formal-specification-of-the-cardano-wallet.pdf):
 
 - **Cardano code**: Git commits
 	- 6659d8501c727714a7861ad2e527a337e0a11b86
