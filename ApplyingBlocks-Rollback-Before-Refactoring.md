@@ -1,0 +1,51 @@
+# ApplyingBlocks-Rollback-Before-Refactoring (Byron era)
+
+Upon wallet's instantiation a node state adaptor is created. This constitutes a strong coupling of the wallet to the node.
+`NodeStateAdaptor` allows to bring the node state into the scope of the wallet. The node state is used in a number of places, also
+in the context of new block application and rollback.
+The second coupling between wallet and the node is established during `runWalletMode` when **readerT** mechanism is used to share blunds between wallet
+and blockchain db. The shared state allows for callbacks as defined by `MonadBListener`. Both callbacks, `onApplyBlocks` and `onRollbackBlocks` are called after putting blocks into `BlocksDB` (in case of applying blocks), before changing of `GStateDB` and performed under block lock. On the wallet side dedicated wallet worker is running that reacts on changes in the shared state. When triggered the worker interprets it and responds to block events by either `applyBlock` or `switchToFork`  function from `Cardano.Wallet.Kernel.BListener`.
+The node state as delivered by the node adaptor is also extensively used here to construct the corresponding response.
+
+See Fig. 1 for more details and information of modules involved.
+
+![Fig. 1. The relation of activate wallet, wallet worker, node adaptor and blockchain db](ApplyingBlocks-Rollback-Before-Refactoring/NodeAdaptorActionDiagram1.png)
+
+Fig. 1. The relation of activate wallet, wallet worker, node adaptor and blockchain db
+
+Moreover, there is a mechanism behind node-to-node intermediation when it comes to block application. When the node is setup a number of workers are spawned as enumerated by `blkWorkers` (Pos.Worker.Block) that are responsible for block processing. `retrievalWorker` is one of the four workers defined in `Pos.Network.Block.Retrieval` module. It follows block queue and recovery header variable and hence takes part in handling both block retrieval and recovery.
+
+## Block Retrieval
+The block retrieval communication diagram is presented in Fig. 2.
+
+![Fig. 2. Block retrieval without protocal details](ApplyingBlocks-Rollback-Before-Refactoring/BlockRetrieval.png)
+
+Fig. 2. Block retrieval without protocal details
+
+Fig 2. locates important modules and functions that participate in block application. On high level, retrieval worker is in business of following changes of block header queue. When it sees new header it uses diffusion layer intermediary to get blocks. If the block download is successful it tries to accommodate the block. In order to do it, it first pushes it to its own DB using `verifyAndApplyBlocks`. When successful `HeaderHash` value gives rise to block header tip reconstruction and the new block header is shared with peers via diffusion layer mechanism. If not in recovery mode, `announceBlockHeader` from diffusion layer is invoked. Fig 3. shows what happens on this level (one can also refer to transaction submission discussion for comparison).
+
+![Fig. 3. Peer-to-peer annoucing of block header](ApplyingBlocks-Rollback-Before-Refactoring/DiffusionCommunicationDiagram2.png)
+
+Fig. 3. Peer-to-peer annoucing of block header
+
+The message to be pushed forward is of `MsgAnnounceBlockHeader` type and is enqueued to transport queue that possess peers whereabouts. The message is worked on within `announceBlockDo` of `Pos.Diffusion.Full.Block`. The function uses `send` - low level primitive of `ConversationActions` that is a workhorse of `networking` module. The following ingredients are needed for the sending to be well constructed:
+- conversation of `ConversationActions MsgHeaders MsgGetHeaders` is established
+- data value constructed as `MsgHeaders (NewestFirst NE BlockHeader)` of `Pos.Network.Block.Types` is send to the peer
+- the peer after absoring initial announcement is given an opportunity to request more headers within the same conversation. The following type is responsible for that:
+```haskell
+data MsgGetHeaders = MsgGetHeaders
+    { -- not guaranteed to be in any particular order
+      mghFrom :: ![HeaderHash]
+    , mghTo   :: !(Maybe HeaderHash)
+    } deriving (Generic, Show, Eq)
+```
+- for each of these messages, the node that initiated the conversation tries to send back the relevant header hashes until the client closes up.
+- within handling of each block header announcement the approached peer uses logic layer to retrieve additional block headers from block header hashes using:
+```haskell
+data Logic m = Logic {
+-- |
+    getBlockHeader     :: HeaderHash -> m (Maybe BlockHeader)
+-- |
+}
+```
+- alternatively, the node that shares announcement can send `MsgNoHeaders txt` and close the conversation by itself
