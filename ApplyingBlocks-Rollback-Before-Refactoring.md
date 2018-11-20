@@ -22,16 +22,16 @@ The block retrieval communication diagram is presented in Fig. 2.
 
 Fig. 2. Block retrieval without protocal details
 
-Fig 2. locates important modules and functions that participate in block application. On high level, retrieval worker is in business of following changes of block header queue. When it sees new header it uses diffusion layer intermediary to get blocks. If the block download is successful it tries to accommodate the block. In order to do it, it first pushes it to its own DB using `verifyAndApplyBlocks`. When successful `HeaderHash` value gives rise to block header tip reconstruction and the new block header is shared with peers via diffusion layer mechanism. If not in recovery mode, `announceBlockHeader` from diffusion layer is invoked. Fig 3. shows what happens on this level (one can also refer to transaction submission discussion for comparison).
+Fig 2. locates important modules and functions that participate in block application. On high level, retrieval worker is in business of following changes of block header queue. Here, it retries until `(NodeId, BlockHeader)` is extracted. When it sees new header it uses diffusion layer intermediary to get blocks from peer identified by `NodeId`. If the block download is successfull it tries to accommodate the block. In order to do it, it first pushes it to its own DB using `verifyAndApplyBlocks`. When successful `HeaderHash` value gives rise to block header tip reconstruction and the new block header is shared with peers via diffusion layer mechanism. If not in recovery mode, `announceBlockHeader` from diffusion layer is invoked. Fig 3. shows what happens on this level (one can also refer to transaction submission discussion for comparison).
 
-![Fig. 3. Peer-to-peer annoucing of block header](ApplyingBlocks-Rollback-Before-Refactoring/DiffusionCommunicationDiagram2.png)
+![Fig. 3. Peer-to-peer announcing of block header](ApplyingBlocks-Rollback-Before-Refactoring/DiffusionCommunicationDiagram2.png)
 
-Fig. 3. Peer-to-peer annoucing of block header
+Fig. 3. Peer-to-peer announcing of block header
 
-The message to be pushed forward is of `MsgAnnounceBlockHeader` type and is enqueued to transport queue that possess peers whereabouts. The message is worked on within `announceBlockDo` of `Pos.Diffusion.Full.Block`. The function uses `send` - low level primitive of `ConversationActions` that is a workhorse of `networking` module. The following ingredients are needed for the sending to be well constructed:
+The message to be pushed forward is of `MsgAnnounceBlockHeader` type and is enqueued to outbound queue that possess the whereabouts of the peers. The message is worked on within `announceBlockDo` of `Pos.Diffusion.Full.Block`. The function uses `send` - low level primitive of `ConversationActions` that is a workhorse of `networking` module. The following ingredients are needed for the sending to be well constructed:
 - conversation of `ConversationActions MsgHeaders MsgGetHeaders` is established
-- data value constructed as `MsgHeaders (NewestFirst NE BlockHeader)` of `Pos.Network.Block.Types` is send to the peer
-- the peer after absoring initial announcement is given an opportunity to request more headers within the same conversation. The following type is responsible for that:
+- data value constructed as `MsgHeaders (NewestFirst NE BlockHeader)` of `Pos.Network.Block.Types` is sent to the peer
+- the peer after absorbing the initial announcement is given an opportunity to request more headers within the same conversation. The following type is responsible for that:
 ```haskell
 data MsgGetHeaders = MsgGetHeaders
     { -- not guaranteed to be in any particular order
@@ -48,4 +48,24 @@ data Logic m = Logic {
 -- |
 }
 ```
-- alternatively, the node that shares announcement can send `MsgNoHeaders txt` and close the conversation by itself
+- alternatively, the node that shares announcement can send `MsgNoHeaders txt` and closes the conversation by itself
+
+When the conversation is closed the peer that received calls `postBlockHeader` of logic layer. The call is implemented in `postBlockHeader` of `Pos.Logic.Full`. Here, the header is processed by `handleUnsolicitedHeader` from `Pos.Network.Block.Logic`. In the end, `addHeaderToBlockRequestQueue` is called with respective `nodeId` and `header`, ie., block header queue is updated and the node's retrieval worker gets triggered. **This completes the full cycle.**
+
+From the above it follows that the peer announces the header of the block. The block download is realized when diffusion layer `getBlocks` is invoked.
+The detailed communication diagram is presented below.
+
+![Fig. 4. Peer-to-peer downloading of block](ApplyingBlocks-Rollback-Before-Refactoring/DiffusionCommunicationDiagram3.png)
+
+Fig. 4. Peer-to-peer downloading of block
+
+`MsgRequestBlocks` is used within outbound enqueue and `ConversationActions MsgGetBlocks MsgBlock` is utilized to facilitate communication. `requestBlock` of `Pos.Diffusion.Full.Block` manages to get `NewestFirst [] Block` from `OldestFirst NE HeaderHash`. Under the hood the following function is used:
+```haskell
+retrieveBlocks
+    :: ConversationActions MsgGetBlocks MsgBlock
+    -> BlockVersionData
+    -> Int
+    -> ExceptT Text IO (NewestFirst [] Block)
+retrieveBlocks conv bvd numBlocks = retrieveBlocksDo conv bvd numBlocks []
+```
+that uses internally `recvLimited` from `Pos.Infra.Communication.Types.Protocol`.
