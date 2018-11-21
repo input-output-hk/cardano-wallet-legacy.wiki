@@ -8,8 +8,8 @@ See: https://github.com/orgs/input-output-hk/teams/wallet-backend
 
 ## API Documentation
 
-- [latest/develop](https://input-output-hk.github.io/cardano-wallet/)
-- [1.3.2](https://cardanodocs.com/technical/wallet/api/v1/)
+- [cutting-edge: develop](https://input-output-hk.github.io/cardano-wallet/)
+- [latest release: 1.3.2](https://cardanodocs.com/technical/wallet/api/v1/)
 
 ## Roadmap
 
