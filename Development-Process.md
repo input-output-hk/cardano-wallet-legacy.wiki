@@ -127,16 +127,18 @@ These states are assigned using Github labels:
 
 [ZenHub's board](https://github.com/input-output-hk/cardano-wallet#workspaces/cardano-wallet-5bcecc704b5806bc2bee55ac/boards) gives us the ability to track progresses on ADR via a Kanban board.
 
+1. **(New Issues)** New ADR or Bugs appears here until they're completed and ready
+   to move to other sections.
 
-1. **(New Issues)** When an ADR is created and a proposal is made (PROPOSED state).
-   At this stage, we define the first three sections of an ADR (Context,
-   Decision, Acceptance Criteria). 
+2. **(Proposed)** When an ADR is created and a proposal is made (PROPOSED state).
+   At this stage, we have defined the first three sections of an ADR (Context,
+   Decision, Acceptance Criteria) and the ADR is ready to be proposed. 
 
-2. **(Backlog)** Once ACCEPTED but not yet assigned, tickets move into the backlog. 
+3. **(Accepted)** Once ACCEPTED but not yet assigned, tickets move into the backlog. 
    At this point, the content of the first three sections becomes immutable. 
 
-3. **(In Progress)** Here lies ADR that are being worked on and that has been selected
-   from the _Backlog_ section. Note that ZenHub allows us to define dependencies
+4. **(In Progress)** Here lies ADR that are being worked on and that has been selected
+   from the _Accepted_ section. Note that ZenHub allows us to define dependencies
    between tasks and this is observable from the board view. Tasks that are blocked 
    are identified with a "forbidden sign" symbol (🚫), whereas tasks that are blocking
    others are identified with a "warning sign" (⚠). 
@@ -146,7 +148,7 @@ These states are assigned using Github labels:
    > their work often. As they do so however, they're expected to update the "PR"
    > section of the underlying ADR.
 
-4. **(Closed)** Once tickets are closed, they land in this section. Note that
+5. **(Closed)** Once tickets are closed, they land in this section. Note that
    this is different from _Done_ as a retrospective on the ticket still has to
    occur. Hence, when moving from *In Progress* to *Closed*, developers are
    expected to also attach a label "RESTROSPECTIVE" which will be removed later
