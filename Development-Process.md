@@ -127,6 +127,15 @@ These states are assigned using Github labels:
 
 [ZenHub's board](https://github.com/input-output-hk/cardano-wallet#workspaces/cardano-wallet-5bcecc704b5806bc2bee55ac/boards) gives us the ability to track progresses on ADR via a Kanban board.
 
+```
+|************| |**********| |**********| |*************| |********|
+| New Issues | | Proposed | | Accepted | | In Progress | | Closed | 
+|------------| |----------| |----------| |-------------| |--------|
+|            | |          | |          | |             | |        |
+|    ...    ---->   ...  ---->   ...  ---->    ...    ---->  ...  |
+|____________| |__________| |__________| |_____________| |________|
+```
+
 1. **(New Issues)** New ADR or Bugs appears here until they're completed and ready
    to move to other sections.
 
