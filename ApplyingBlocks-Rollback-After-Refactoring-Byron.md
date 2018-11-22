@@ -17,8 +17,10 @@ The wallet component has diffusion layer component inside that is able to commun
 - (step 1) Add API call to diffusion layer, that takes header and returns all blocks on top of it, `getNewBlocks`. Internally it will use `getBlocks`
            Add worker that calls the trusted node periodically for new blocks using diffusion layer.
            Compare coupled solution results with new one during integration tests.
-- (step 2) Remove readerT env sharing and use connect BListener method `applyBlock` to new mechanism
-- (step 3) Repeat step 1&2 with rollback. After this step, there should be no coupling from using BMonadListener
-- (step 4) Identify all NodeStateAdapter consumers in the code, use diffusion layer to get node state and remove all occurence. Presumably, `getState` should be introduced in the diffusion layer API
+- (step 2) Integrate with BListener's method `applyBlock` to new mechanism
+- (step 3) Repeat step 1&2 (here `stichToFork`) with rollback.
+- (step 4) Remove readerT env sharing. After this step, there should be no coupling from using `MonadBListener`.
+- (step 5) Identify all `NodeStateAdapter` consumers in the code, use diffusion layer to get node state and revisit all occurences. Presumably, `getState` should be introduced in the diffusion layer API
            After this step the second coupling of the wallet and node will be removed.
-- (step 5) Introduce `bench-show` and understand if we should not somehow optimise `getNewBlock` and `getState`, for example, by minimazing round trips
+- (step 6) Add abstraction layer on top of diffusion layer in such a way that it will survive Shelley era.
+- (step 7) Introduce `bench-show` and understand if we should not somehow optimise `getNewBlock` and `getState`, by, for example, minimazing round trips

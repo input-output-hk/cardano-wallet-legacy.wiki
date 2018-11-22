@@ -80,7 +80,7 @@ that uses internally `recvLimited` from `Pos.Infra.Communication.Types.Protocol`
 
 To sum up, we have node-to-node cycle that invokes repeatedly two API calles from diffusion layer:
 ```haskell
--- | Get all blocks from a set of checkpoints to a given tip.
+-- Get all blocks from a set of checkpoints to a given tip.
 -- The blocks come in oldest first, and form a chain (prev header of
 -- {n}'th is the header of {n-1}th.
 getBlocks
@@ -89,8 +89,10 @@ getBlocks
    -> [HeaderHash]
    -> m (OldestFirst [] Block)
 
--- | Announce a block header.
-announceBlockHeader :: MainBlockHeader -> m ()
+-- Announce a block header.
+announceBlockHeader
+   :: MainBlockHeader
+   -> m ()
 ```
 
 
