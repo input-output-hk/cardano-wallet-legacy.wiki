@@ -24,4 +24,5 @@ See: https://github.com/orgs/input-output-hk/teams/wallet-backend
 - [Relating the Wallet Specification to Cardano](Relating-the-Wallet-Specification-to-Cardano)
 - [Submission Layer (Byron era)](Submitting-Transaction-Byron)
 - [Applying blocks and rollback - the current state](ApplyingBlocks-Rollback-Before-Refactoring)
-- [Cardano UTxO Wallet - Simple Impementation](Cardano-UTxO-Wallet---Simple-Implementation)
+- [Applying blocks and rollback (Byron era)](ApplyingBlocks-Rollback-After-Refactoring-Byron)
+- [Cardano UTxO Wallet - Simple Implementation](Cardano-UTxO-Wallet---Simple-Implementation)

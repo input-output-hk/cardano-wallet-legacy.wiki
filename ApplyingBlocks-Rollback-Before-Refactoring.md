@@ -1,5 +1,13 @@
 # ApplyingBlocks-Rollback-Before-Refactoring (Byron era)
 
+
+**Executive summary**
+*From the point of view of applying blocks and rollback the wallet is coupled with node components by (a) NodeStateAdaptor which brings the node state to the wallet's scope, and (b) shared state that allows the respective callbacks.*
+
+*On the other hand, node-to-node sharing of newly applied block constitutes the closed cycle. First, the node retrieve worker is triggered by block header queue. As a consequence, the missing block is downloaded. If successful, then all the peers are informed of this which results in the updating of their block header queues. Finally, as the retrieve workers of the peers detect that event the cycle continues. What is important here is that both downloading the block and announcing the header are realized using diffusion layer. And as the wallet and diffusion layer components are bound to stay stitched together, these same ways of getting blocks and rollback used in node-to-node communication can be used on the level of wallet to realize block application and rollback*
+
+
+
 Upon wallet's instantiation a node state adaptor is created. This constitutes a strong coupling of the wallet to the node.
 `NodeStateAdaptor` allows to bring the node state into the scope of the wallet. The node state is used in a number of places, also
 in the context of new block application and rollback.
@@ -48,9 +56,9 @@ data Logic m = Logic {
 -- |
 }
 ```
-- alternatively, the node that shares announcement can send `MsgNoHeaders txt` and closes the conversation by itself
+- alternatively, the node that shares announcement can send `MsgNoHeaders txt` and close the conversation by itself
 
-When the conversation is closed the peer that received calls `postBlockHeader` of logic layer. The call is implemented in `postBlockHeader` of `Pos.Logic.Full`. Here, the header is processed by `handleUnsolicitedHeader` from `Pos.Network.Block.Logic`. In the end, `addHeaderToBlockRequestQueue` is called with respective `nodeId` and `header`, ie., block header queue is updated and the node's retrieval worker gets triggered. **This completes the full cycle.**
+When the conversation is closed the peer that received calls `postBlockHeader` of logic layer. The call is implemented in `postBlockHeader` of `Pos.Logic.Full`. Here, the header is processed by `handleUnsolicitedHeader` from `Pos.Network.Block.Logic`. In the end, `addHeaderToBlockRequestQueue` is called with respective `nodeId` and `header`, ie., block header queue is updated and the node's retrieval worker gets triggered. **This completes the full cycle and starts it over.**
 
 From the above it follows that the peer announces the header of the block. The block download is realized when diffusion layer `getBlocks` is invoked.
 The detailed communication diagram is presented below.
@@ -69,3 +77,22 @@ retrieveBlocks
 retrieveBlocks conv bvd numBlocks = retrieveBlocksDo conv bvd numBlocks []
 ```
 that uses internally `recvLimited` from `Pos.Infra.Communication.Types.Protocol`.
+
+To sum up, we have node-to-node cycle that invokes repeatedly two API calles from diffusion layer:
+```haskell
+-- | Get all blocks from a set of checkpoints to a given tip.
+-- The blocks come in oldest first, and form a chain (prev header of
+-- {n}'th is the header of {n-1}th.
+getBlocks
+   :: NodeId
+   -> HeaderHash
+   -> [HeaderHash]
+   -> m (OldestFirst [] Block)
+
+-- | Announce a block header.
+announceBlockHeader :: MainBlockHeader -> m ()
+```
+
+
+
+## Rollback

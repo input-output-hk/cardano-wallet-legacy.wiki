@@ -1,5 +1,10 @@
 # Submission Layer (Byron era)
 
+**Executive summary**
+*The wallet submits transaction using diffusion layer directly. As both the wallet and diffusion layer components are bound to stay stitched together, the incumbent way of transaction submission is acceptable*
+
+
+
 In case of Byron era two kinds of nodes participate in transaction diffusion, ie.,  nodes with and without the wallet. In case of wallet-included node the transaction is submitted within wallet component, then pushed forward to the coupled diffusion layer that uses infra and networking elements together in order to disseminate the transaction between peers.
 
 When active wallet is instantiated both wallet diffusion and passive wallet are initialized and included inside.
