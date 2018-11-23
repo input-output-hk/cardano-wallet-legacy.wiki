@@ -14,7 +14,7 @@ See Fig. 1 for high level view of how wallet and node decoupling will look like 
 Fig. 1. Component view of the wallet and trusted node
 
 The wallet component has diffusion layer component inside that is able to communicate with the trusted node. Trusted node engages in node-to-node communication with other nodes. The diffusion layer can deliver both blocks, the other needed by wallet information will be delivered by node API. Because of that the following steps are proposed to tackle the wallet decoupling:
-- (step 1) (a) Utilize 2 API calls of diffusion layer, that takes header and returns all blocks on top of it, `getBlocks` and `requestTip`. They have the following types:
+- (step 1) (a) Utilize 2 API calls of diffusion layer, that takes header and returns all blocks on top of it, [`getBlocks`](https://github.com/input-output-hk/cardano-sl/blob/ba35fa068dff4c0d75d43fc2df1e1c58d6d56ead/infra/src/Pos/Infra/Diffusion/Types.hs#L41-L47) and [`requestTip`](https://github.com/input-output-hk/cardano-sl/blob/ba35fa068dff4c0d75d43fc2df1e1c58d6d56ead/infra/src/Pos/Infra/Diffusion/Types.hs#L56). They have the following types:
 ```haskell
 -- Get all blocks from a set of checkpoints to a given tip.
 -- The blocks come in oldest first, and form a chain (prev header of
