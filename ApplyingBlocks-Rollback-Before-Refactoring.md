@@ -78,7 +78,7 @@ retrieveBlocks conv bvd numBlocks = retrieveBlocksDo conv bvd numBlocks []
 ```
 that uses internally `recvLimited` from `Pos.Infra.Communication.Types.Protocol`.
 
-To sum up, we have node-to-node cycle that invokes repeatedly two API calles from diffusion layer:
+To sum up, we have node-to-node cycle that invokes repeatedly two API calls from diffusion layer:
 ```haskell
 -- Get all blocks from a set of checkpoints to a given tip.
 -- The blocks come in oldest first, and form a chain (prev header of
@@ -98,3 +98,20 @@ announceBlockHeader
 
 
 ## Rollback
+
+In the node-to-node communication the same cycle as for applying blocks is valid. The real discrepancy takes place in `handleBlocks` of `lib/src/Pos/Network/Block/Logic.hs` :
+```haskell
+handleBlocksWithLca
+   :: HeaderHash
+   -> m ()
+handleBlocksWithLca lcaHash = do
+    logDebug $ sformat ("Handling block w/ LCA, which is "%shortHashF) lcaHash
+    -- Head blund in result is the youngest one.
+    toRollback <- DB.loadBlundsFromTipWhile (configGenesisHash genesisConfig)
+        $ \blk -> headerHash blk /= lcaHash
+    maybe (applyWithoutRollback genesisConfig txpConfig diffusion blocks)
+          (applyWithRollback genesisConfig txpConfig diffusion blocks lcaHash)
+          (_NewestFirst nonEmpty toRollback)
+```
+After returning from this function in both cases (with and without rollback) `relayBlock` is called afterwards which invokes `announceBlockHeader` of diffusion layer.
+Hence the cycle comes down to cyclic calling of `getBlocks` and `announceBlockHeader` of diffusion layer in both cases.
