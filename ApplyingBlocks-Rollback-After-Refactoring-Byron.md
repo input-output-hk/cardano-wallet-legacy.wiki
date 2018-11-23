@@ -14,7 +14,7 @@ See Fig. 1 for high level view of how wallet and node decoupling will look like 
 Fig. 1. Component view of the wallet and trusted node
 
 The wallet component has diffusion layer component inside that is able to communicate with the trusted node. Trusted node engages in node-to-node communication with other nodes. The diffusion layer can deliver both blocks, the other needed by wallet information will be delivered by node API. Because of that the following steps are proposed to tackle the wallet decoupling:
-- (step 1) Utilize 2 API calls of diffusion layer, that takes header and returns all blocks on top of it, `getBlocks` and `requestTip`. They have the following types:
+- (step 1) (a) Utilize 2 API calls of diffusion layer, that takes header and returns all blocks on top of it, `getBlocks` and `requestTip`. They have the following types:
 ```haskell
 -- Get all blocks from a set of checkpoints to a given tip.
 -- The blocks come in oldest first, and form a chain (prev header of
@@ -30,13 +30,17 @@ getBlocks
 requestTip
     :: m (Map NodeId (m BlockHeader))
 ```
-           `requestTip` will give us tip-of-chain of the trusted node, which will be used in `getBlocks`
-           Add worker that calls the trusted node periodically for new blocks using diffusion layer.
-           Compare coupled solution results with new one during integration tests.
+
+`requestTip` will give us tip-of-chain of the trusted node, which will be used in `getBlocks`
+
+(b) Add worker that calls the trusted node periodically for new blocks using diffusion layer.
+
+(c) Compare coupled solution results with new one during integration tests.
+
 - (step 2) Integrate with BListener's method `applyBlock` to new mechanism
-- (step 3) Repeat step 1&2 (here `stichToFork`) with rollback.
+- (step 3) Repeat step 1&2 (here BListener method is `switchToFork`) with rollback.
 - (step 4) Remove readerT env sharing. After this step, there should be no coupling from using `MonadBListener`.
-- (step 5) Identify all `NodeStateAdapter` consumers in the code, use node API to get node state and revisit all occurences. Presumably, `getState` should be introduced in node API
+- (step 5) Identify all `NodeStateAdapter` consumers in the code, use node API to get node state and revisit all occurences. Presumably, `getState` should be added in node API. The wallet is expected to call trusted node API to get this information.
            After this step the second coupling of the wallet and node will be removed.
 - (step 6) Add abstraction layer on top of diffusion layer in such a way that is bound to survive Shelley era.
-- (step 7) Introduce [bench-show](http://hackage.haskell.org/package/bench-show-0.2.2/docs/BenchShow-Tutorial.html) and understand if we should not somehow optimise `getNewBlock` and `getState`, by, for example, minimazing round trips
+- (step 7) Introduce [bench-show](http://hackage.haskell.org/package/bench-show-0.2.2/docs/BenchShow-Tutorial.html) and understand if we should not somehow optimise `getBlock`, `requestTip` and `getState`, by, for example, minimizing round trips. And understand what are the pros and the cons of wallet decoupling in terms of performance.
