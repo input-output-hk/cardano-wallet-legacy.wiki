@@ -99,7 +99,7 @@ announceBlockHeader
 
 ## Rollback
 
-In the node-to-node communication the same cycle as for applying blocks is valid. The real discrepancy takes place in `handleBlocks` of `lib/src/Pos/Network/Block/Logic.hs` :
+In the node-to-node communication the same cycle as for applying blocks is valid. The real discrepancy takes place in `handleBlocks` (see Fig 2. to locate the call) of `lib/src/Pos/Network/Block/Logic.hs` :
 ```haskell
 handleBlocksWithLca
    :: HeaderHash
@@ -113,5 +113,6 @@ handleBlocksWithLca lcaHash = do
           (applyWithRollback genesisConfig txpConfig diffusion blocks lcaHash)
           (_NewestFirst nonEmpty toRollback)
 ```
-After returning from this function in both cases (with and without rollback) `relayBlock` is called afterwards which invokes `announceBlockHeader` of diffusion layer.
+In case of rollback `applyWithRollback` of `Pos.DB.Block.Logic.VAR` is called as a consequence (without rollback it was `verifyAndApplyBlocks` from this module).
+After DB modification in both cases (with and without rollback) `relayBlock` is called afterwards which invokes `announceBlockHeader` of diffusion layer.
 Hence the cycle comes down to cyclic calling of `getBlocks` and `announceBlockHeader` of diffusion layer in both cases.
