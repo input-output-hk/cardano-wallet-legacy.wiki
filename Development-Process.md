@@ -99,12 +99,19 @@ defines the structure for an ADR. This outlines the following sections:
 
 ##### PR 
 
-> Links to any PRs that tackle some or all of the requirements defined by the ticket.
+> List of all PRs related to this ticket.
+
+##### QA
+
+> How are we covering acceptance criteria. Developers are expected to
+> give details here about how the above acceptance criteria are covered.
+> This could be through automated unit, nightly or integration tests or, 
+> via a list of manual steps to accomplish. 
 
 ##### Consequences
 
-> To be completed in retrospective. What becomes easier or more difficult to do 
-> because of this change.
+> What becomes easier or more difficult to do because of this change. What
+> direct or indirect consequences this change had on the project.
 
 Do not underestimate the importance of having well-written context, decisions
 and acceptance criteria. Beside documentation, this also serves a design
