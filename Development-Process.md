@@ -108,7 +108,7 @@ defines the structure for an ADR. This outlines the following sections:
 > This could be through automated unit, nightly or integration tests or, 
 > via a list of manual steps to accomplish. 
 
-##### Consequences
+##### Retrospective
 
 > What becomes easier or more difficult to do because of this change. What
 > direct or indirect consequences this change had on the project.
@@ -168,8 +168,8 @@ These states are assigned using Github labels:
    this is different from _Done_ as a retrospective on the ticket still has to
    occur. Hence, when moving from *In Progress* to *Closed*, developers are
    expected to also attach a label "RESTROSPECTIVE" which will be removed later
-   when the "Consequences" section if discussed and filled in.  Developers are
-   free to add a few items in retrospective prior to retrospective meetings to
+   when the "retrospective" section if discussed and filled in.  Developers are
+   expected to add a few items in retrospective prior to retrospective meetings to
    help the discussion.
 
 ![](Development-Process/board.png)
