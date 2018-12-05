@@ -17,7 +17,6 @@ See: https://github.com/orgs/input-output-hk/teams/wallet-backend
 - [Integration & State-Machine Testing](https://iohk.myjetbrains.com/youtrack/issue/CO-356)
 - [Wallet Decoupling](Wallet-Decoupling)
 - [Address Derivation à la BIP-44](Address-Derivation-a-la-BIP---44)
-- [WIP Wallet state machine tests](%5BWIP%5D-Wallet-state-machine-tests)
 
 
 ## Knowledge Base
