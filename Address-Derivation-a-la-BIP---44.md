@@ -72,7 +72,7 @@
 ## Key Derivation
 
 Key derivation in cardano-sl happens in several places. The main idea is that
-an initial key is created by some combination of HMAC ad Ed25519 cryptographic
+an initial key is created by some combination of HMAC and Ed25519 cryptographic
 function from a seed (encoded in the form of mnemonic words) and a passphrase.
 From this wallet Key, other keys can be derived provided the passphrase is
 known. 
