@@ -145,7 +145,7 @@ For each input in a transaction, we do the following steps:
     - The Wallet's Private Key (Use to derive the Account's one and then, the Address' one)
     - The Spending Password
   - Derive the Public key from the Private Key
-  - Create a Witness by signing the hash of the transaction using the Private Key
+  - Create a Witness by signing the hash of the transaction using the Address' Private Key
 
 
 ### Identify whether an Address is ours
