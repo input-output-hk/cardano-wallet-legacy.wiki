@@ -10,6 +10,7 @@
 
 ## QA
 
+- [Capabilities & Requirements](https://docs.google.com/spreadsheets/d/1ztF2PnnrMnkAxrhdq3LUbP1KazxcxuMrbiObTs1CuTk)
 - [Integration Tests](Integration-Tests) 
 
 ## Knowledge Base
