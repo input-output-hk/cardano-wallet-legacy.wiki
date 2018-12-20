@@ -447,8 +447,8 @@ In the long-run, we intend to support the followings:
 
 #### BIP-44 Utils Part II: Hardened Derivations (2 points)
 
-1. - [ ] The module from C.1 _must_ provide utils to perform sequential child derivation of root private keys.
-2. - [ ] The module from C.1 _must_ provide utils to perform sequential child derivation of account private keys.
+1. - [ ] The module from C.1 _must_ provide utils to perform child derivation of root private keys.
+2. - [ ] The module from C.1 _must_ provide utils to perform child derivation of account private keys.
 3. - [ ] The module from C.1 _must_ provide utils to perform public key derivation from private keys.
 
 #### Extend API and F.O. Wallets Definition to Support Derivation Scheme à la BIP-44 (2 points)
