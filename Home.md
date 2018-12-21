@@ -12,6 +12,7 @@
 
 - [Capabilities & Requirements](https://docs.google.com/spreadsheets/d/1ztF2PnnrMnkAxrhdq3LUbP1KazxcxuMrbiObTs1CuTk)
 - [Integration Tests](Integration-Tests) 
+- [Testing Yoroi and Cardano wallet](Testing-Yoroi-and-Cardano-wallet)
 
 ## Knowledge Base
 
@@ -22,4 +23,3 @@
 - [Applying blocks and rollback - the current state](ApplyingBlocks-Rollback-Before-Refactoring)
 - [Applying blocks and rollback (Byron era)](ApplyingBlocks-Rollback-After-Refactoring-Byron)
 - [Cardano UTxO Wallet - Simple Implementation](Cardano-UTxO-Wallet---Simple-Implementation)
-- [Testing Yoroi and Cardano wallet](Testing-Yoroi-and-Cardano-wallet)
