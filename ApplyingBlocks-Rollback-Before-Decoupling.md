@@ -1,4 +1,4 @@
-# ApplyingBlocks-Rollback-Before-Refactoring (Byron era)
+# ApplyingBlocks-Rollback-Before-Decoupling (Byron era)
 
 
 **Executive summary**
@@ -17,7 +17,7 @@ The node state as delivered by the node adaptor is also extensively used here to
 
 See Fig. 1 for more details and information of modules involved.
 
-![Fig. 1. The relation of activate wallet, wallet worker, node adaptor and blockchain db](ApplyingBlocks-Rollback-Before-Refactoring/NodeAdaptorActionDiagram1.png)
+![Fig. 1. The relation of activate wallet, wallet worker, node adaptor and blockchain db](ApplyingBlocks-Rollback-Before-Decoupling/NodeAdaptorActionDiagram1.png)
 
 Fig. 1. The relation of activate wallet, wallet worker, node adaptor and blockchain db
 
@@ -26,13 +26,13 @@ Moreover, there is a mechanism behind node-to-node intermediation when it comes 
 ## Block Retrieval
 The block retrieval communication diagram is presented in Fig. 2.
 
-![Fig. 2. Block retrieval without protocal details](ApplyingBlocks-Rollback-Before-Refactoring/BlockRetrieval.png)
+![Fig. 2. Block retrieval without protocal details](ApplyingBlocks-Rollback-Before-Decoupling/BlockRetrieval.png)
 
 Fig. 2. Block retrieval without protocal details
 
 Fig 2. locates important modules and functions that participate in block application. On high level, retrieval worker is in business of following changes of block header queue. Here, it retries until `(NodeId, BlockHeader)` is extracted. When it sees new header it uses diffusion layer intermediary to get blocks from peer identified by `NodeId`. If the block download is successfull it tries to accommodate the block. In order to do it, it first pushes it to its own DB using `verifyAndApplyBlocks`. When successful `HeaderHash` value gives rise to block header tip reconstruction and the new block header is shared with peers via diffusion layer mechanism. If not in recovery mode, `announceBlockHeader` from diffusion layer is invoked. Fig 3. shows what happens on this level (one can also refer to transaction submission discussion for comparison).
 
-![Fig. 3. Peer-to-peer announcing of block header](ApplyingBlocks-Rollback-Before-Refactoring/DiffusionCommunicationDiagram2.png)
+![Fig. 3. Peer-to-peer announcing of block header](ApplyingBlocks-Rollback-Before-Decoupling/DiffusionCommunicationDiagram2.png)
 
 Fig. 3. Peer-to-peer announcing of block header
 
@@ -63,7 +63,7 @@ When the conversation is closed the peer that received calls `postBlockHeader` o
 From the above it follows that the peer announces the header of the block. The block download is realized when diffusion layer `getBlocks` is invoked.
 The detailed communication diagram is presented below.
 
-![Fig. 4. Peer-to-peer downloading of block](ApplyingBlocks-Rollback-Before-Refactoring/DiffusionCommunicationDiagram3.png)
+![Fig. 4. Peer-to-peer downloading of block](ApplyingBlocks-Rollback-Before-Decoupling/DiffusionCommunicationDiagram3.png)
 
 Fig. 4. Peer-to-peer downloading of block
 

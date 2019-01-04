@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<title>Submitting-Transaction-Byron.html</title>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+
+</head>
+
+<body>
+
+<h1 id="submissionlayerbyronera">Submission Layer (Byron era)</h1>
+
+<p><strong>Executive summary</strong>
+<em>The wallet submits transaction using diffusion layer directly. As both the wallet and diffusion layer components are bound to stay stitched together, the incumbent way of transaction submission is acceptable</em></p>
+
+<p>In case of Byron era two kinds of nodes participate in transaction diffusion, ie., nodes with and without the wallet. In case of wallet-included node the transaction is submitted within wallet component, then pushed forward to the coupled diffusion layer that uses infra and networking elements together in order to disseminate the transaction between peers.</p>
+
+<p>When active wallet is instantiated both wallet diffusion and passive wallet are initialized and included inside.
+The passive wallet layer comes with API call methods and a wallet state. Here, <code>_walletSubmission</code> is included.
+The corresponding action diagram, presented in Fig. 1, shows high level view of threads' causal relationship that
+is important for understanding submission layer. Other aspects of the wallet, not contributing to the
+comprehension of the submission mechanism, are omitted here.</p>
+
+<figure>
+<img src="Submitting-Transaction-Byron/DiagramAction1.png" alt="Fig. 1. The relation of activate wallet, submission layer and infra" />
+<figcaption>Fig. 1. The relation of activate wallet, submission layer and infra</figcaption>
+</figure>
+
+<p>Fig. 1. The relation of activate wallet, submission layer and infra</p>
+
+<p><code>apiServer</code> takes responsibility for updating infra diffusion when periodically triggered <code>tick</code> function returns.
+<code>_walletSubmission</code> is part of the passive wallet state and is shared with the dedicated submission layer thread that invokes
+<code>tick</code>. The submission layer is accountable also for managing pending transactions, eviction and choosing which ones are going
+to land in the current or future slots. The transactions chosen to be sent are injected into diffusion layer - here node-to-node
+communication takes place.</p>
+
+<p>The detailed call flow when <code>pay</code> is invoked is presented below (<code>redeemAda</code> call also giving rise to transaction diffusion does not change conclusions here).</p>
+
+<figure>
+<img src="Submitting-Transaction-Byron/PayCommunicationDiagram1.png" alt="Fig. 2. The `pay` API call" />
+<figcaption>Fig. 2. The <code>pay</code> API call</figcaption>
+</figure>
+
+<p>Fig. 2. The <code>pay</code> API call</p>
+
+<p>Upon <code>pay</code> call the transaction is constructed and new pending call updates <code>_wallets</code> which constitutes acid state DB.
+If DB updating proves successfull then the result is handed over to <code>_walletSubmission</code>. As this data is shared with <code>SubmissionLayer</code> thread, the periodically
+invoked <code>tick</code> function works on the updated pending set and returns (a) the set of transactions upper layers will need to drop, (b) the
+transactions to be sent and (c) the new <code>WalletSubmission</code> value. The transactions to be sent are pushed to diffusion layer.
+It is mediated by <code>walletDiffusion</code> value of the active wallet.</p>
+
+<p>For information how submission layer relates to wallet spec refer to <a href="Relating-the-Wallet-Specification-to-Cardano#section-10---transaction-submission">Section 10</a></p>
+
+<p>In order to understand how diffusion layer transmits the transaction among the peers, first, the diffusion layer initialization is explained. It is controlled by the launcher during
+node initialization. Whether with or without wallet included, the node invokes <code>runRealMode</code>. Here, full diffusion layer is brought up with TCP transport and is ready to run actions within it. The possible actions, like <code>sendTx</code> that is of interest here, are enumerated in <code>Diffusion</code> data. <code>diffusionLayerFullExposeInternals</code> instantiates the value of <code>Diffusion</code> type
+that is used downstream (eg., on the level of active wallet). In case of <code>sendTx</code> the exact <code>TxAux -&gt; IO Bool</code> call implementation is laid down. Important detail here is that, besides <code>Diffusion</code> value, outbound queue of messages is also set up. The outbound queue is initialized with static peers and worker that follows NAT and Kademlia nodes. When <code>TxAux</code> value is prodded through <code>sendTx</code> call the implemented method with the context of outbound queue is invoked. The detailed action diagram of diffusion layer initialization important for understanding <code>sendTx</code> propagation is below.</p>
+
+<figure>
+<img src="Submitting-Transaction-Byron/DiffusionLayerActivationDiagram1.png" alt="Fig. 3. Diffusion layer initialization" />
+<figcaption>Fig. 3. Diffusion layer initialization</figcaption>
+</figure>
+
+<p>Fig. 3. Diffusion layer initialization</p>
+
+<p>How diffusion works when <code>sendTx</code> is prodded can be followed in communication diagram in Fig. 4.</p>
+
+<figure>
+<img src="Submitting-Transaction-Byron/DiffusionCommunicationDiagram1.png" alt="Fig. 4. Transaction diffusion" />
+<figcaption>Fig. 4. Transaction diffusion</figcaption>
+</figure>
+
+<p>Fig. 4. Transaction diffusion</p>
+
+<p><code>OutboundQueue</code> from <code>networking</code> is workhorse for broadcasting <code>sendTx</code>. <code>EnqueuedConversation</code> is constructed first that consists of the message, node ids of known peers and protocol version :</p>
+
+<pre><code class="haskell">newtype EnqueuedConversation t =
+    EnqueuedConversation (Msg, NodeId -&gt; PeerData -&gt; Conversation PackingType t)
+
+type Msg = MsgType NodeId
+data NodeId = NodeId NT.EndPointAddress
+type PeerData = VerInfo
+
+</code></pre>
+
+<p><code>MsgType</code> here is <code>MsgTransaction (Origin nid)</code> as it is new transaction related message. After going through intermediary map with NodeId keys the final enqueue is of type:</p>
+
+<pre><code class="haskell">type EnqueueMsg =
+    forall t . Msg
+    -&gt; (NodeId -&gt; PeerData -&gt; NonEmpty (Conversation t))
+    -&gt; IO (Map NodeId (STM.TVar (OQ.PacketStatus t)))
+</code></pre>
+
+<p>After that the message can be physically disseminated among peers. Inv/Req/Data/Res conversation is started by <code>invReqDataFlow</code> and lasts until all conversations are finished.
+The logic behind the conversation is paved by <code>invReqDataFlowDo</code> - see <code>infra/src/Pos/Infra/Communication/Relay/Logic.hs</code> for details.
+<code>sendTx</code> returns &#8216;True&#8217; if any peer accepted and applied this transaction.</p>
+
+<h2 id="theveryessenceofwhatisneededtodiffusetransactioninbyronera">The very essence of what is needed to diffuse transaction in Byron era</h2>
+
+<p>In <strong>Byron era</strong> in order to diffuse transaction to the peers the following prerequisites has to be met:</p>
+
+<ul>
+<li>The hash of the submitted transaction is computed (from <code>Pos.Crypto.Hashing</code> in <code>cardano-sl-crypto</code>):</li>
+</ul>
+
+<pre><code class="haskell">hash $ taTx txAux
+</code></pre>
+
+<ul>
+<li>Message content of the submitted transaction is computed (from <code>Pos.Chain.Txp.TxMsg</code> in <code>cardano-sl-chain</code>)</li>
+</ul>
+
+<pre><code class="haskell">TxMsgContents txAux
+</code></pre>
+
+<ul>
+<li>The type of message is heeded (from <code>Network.Broadcast.OutboundQueue.Types</code> in <code>cardano-sl-networking</code>)</li>
+</ul>
+
+<pre><code class="haskell">MsgTransaction OriginSender
+</code></pre>
+
+<ul>
+<li>Outbound enqueue has to be established and ready to participate</li>
+</ul>
+
+<pre><code class="haskell">networkConfig :: NetworkConfig KademliaParams
+mEkgNodeMetrics :: Maybe EkgNodeMetrics
+
+oq :: OQ.OutboundQ EnqueuedConversation NodeId Bucket
+oq &lt;- initQueue networkConfig (&quot;diffusion.outboundqueue&quot;) (enmStore &lt;$&gt; mEkgNodeMetrics)
+
+enqueue :: EnqueueMsg
+enqueue = makeEnqueueMsg logTrace ourVerInfo $ \msgType k -&gt; do
+    itList &lt;- OQ.enqueue oq msgType (EnqueuedConversation (msgType, k))
+    pure (M.fromList itList)
+</code></pre>
+
+<ul>
+<li>Having the above values setup one can disseminate using <code>invReqDataFlowTK</code> (from <code>Pos.Infra.Communication.Relay.Logic</code> in <code>cardano-sl-infra</code>)
+as is done in (<code>Pos.Diffusion.Full.Txp</code>):</li>
+</ul>
+
+<pre><code class="haskell">sendTx :: Trace IO (Severity, Text) -&gt; EnqueueMsg -&gt; TxAux -&gt; IO Bool
+sendTx logTrace enqueue txAux = do
+    anySucceeded &lt;$&gt; invReqDataFlowTK
+        logTrace
+        &quot;tx&quot;
+        enqueue
+        (MsgTransaction OriginSender)
+        (hash $ taTx txAux)
+        (TxMsgContents txAux)
+  where
+    anySucceeded outcome =
+        not $ null
+        [ ()
+        | Right (Just peerResponse) &lt;- toList outcome
+        , resOk peerResponse
+        ]
+</code></pre>
+
+<p><code>InvReqDataFlowTK</code> calls <code>InvReqDataFlow</code> and uses primitives of (in <code>Node.Conversation</code> from <code>cardano-sl-networking</code>)</p>
+
+<pre><code class="haskell">data ConversationActions body rcv = ConversationActions {
+       -- | Send a message within the context of this conversation
+       send    :: body -&gt; IO ()
+
+       -- | Receive a message within the context of this conversation.
+       --   'Nothing' means end of input (peer ended conversation).
+       --   The 'Word32' parameter is a limit on how many bytes will be read
+       --   in by this use of 'recv'. If the limit is exceeded, the
+       --   'LimitExceeded' exception is thrown.
+     , recv    :: Word32 -&gt; IO (Maybe rcv)
+
+       -- | Send raw bytes.
+     , sendRaw :: ByteString -&gt; IO ()
+     }
+</code></pre>
+
+</body>
+</html>

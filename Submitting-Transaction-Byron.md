@@ -13,7 +13,7 @@ The corresponding action diagram, presented in Fig. 1, shows high level view of 
 is important for understanding submission layer. Other aspects of the wallet, not contributing to the
 comprehension of the submission mechanism, are omitted here.
 
-![Fig. 1. The relation of activate wallet, submission layer and infra](Submitting-Transaction-Byron/DiagramAction1.png)
+![Fig. 1. The relation of active wallet, submission layer and infra](Submitting-Transaction-Byron/DiagramAction1.png)
 
 Fig. 1. The relation of activate wallet, submission layer and infra
 

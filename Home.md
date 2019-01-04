@@ -11,7 +11,7 @@
 ## QA
 
 - [Capabilities & Requirements](https://docs.google.com/spreadsheets/d/1ztF2PnnrMnkAxrhdq3LUbP1KazxcxuMrbiObTs1CuTk)
-- [Integration Tests](Integration-Tests) 
+- [Integration Tests](Integration-Tests)
 - [Testing Yoroi and Cardano wallet](Testing-Yoroi-and-Cardano-wallet)
 
 ## Knowledge Base
@@ -20,6 +20,6 @@
 - [Wallet Decoupling](Wallet-Decoupling)
 - [Address Derivation à la BIP-44](Address-Derivation-a-la-BIP---44)
 - [Submission Layer (Byron era)](Submitting-Transaction-Byron)
-- [Applying blocks and rollback - the current state](ApplyingBlocks-Rollback-Before-Refactoring)
-- [Applying blocks and rollback (Byron era)](ApplyingBlocks-Rollback-After-Refactoring-Byron)
+- [Applying blocks and rollback - the readerT mechanism](ApplyingBlocks-Rollback-Before-Decoupling)
+- [Applying blocks and rollback - pull mechanism (Byron era)](ApplyingBlocks-Rollback-After-Decoupling-Byron)
 - [Cardano UTxO Wallet - Simple Implementation](Cardano-UTxO-Wallet---Simple-Implementation)
