@@ -3,7 +3,7 @@
 
 **Executive summary**
 *We aim to cut off two wallet-node couplings that are present from the point of view of applying blocks and rollback (a) NodeStateAdaptor which brings the node state to the wallet's scope, and (b) shared state that allows the respective callbacks.*
-*We will utilize node-to-node mechanism of dissemination when it comes to new block and rollback. As the wallet and diffusion layer components are bound to stay stitched together, these same ways of getting blocks and rollback used in node-to-node communication can be used on the level of wallet to realize block application and rollback*
+*We will utilize node-to-node mechanism of dissemination when it comes to new block application and rollback. As the wallet and diffusion layer components are bound to stay stitched together, these same ways of getting blocks and rollback as used in node-to-node communication can be used by wallet to realize block application and rollback*
 
 
 
@@ -39,10 +39,14 @@ The relation of active wallet layer with respect to the diffusion layer of both 
 
 ![Fig. 2. The relation of active wallet, diffusion layer and trusted node's infra](ApplyingBlocks-Rollback-After-Decoupling-Byron/DiffusionDiagramAction.png)
 
-As follows from the Fig 2. `tickDiffusionFunction` is responsible for block header accounting, transforming the downloaded blocks into resolved blocks (needed in BListener methods) and calling `applyBlocks` and `switchToFork` of `Cardano.Wallet.Kernel.BListener`. The essence of the logic is presented in Fig 3 in a number of figures where the wallet pulls the missing blocks from the trusted node.
+
+## Applying new blocks
+As follows from the Fig. 2 `tickDiffusionFunction` is responsible for block header accounting, transforming the downloaded blocks into resolved blocks (needed in BListener methods) and calling `applyBlocks` and `switchToFork` of `Cardano.Wallet.Kernel.BListener`. The essence of the logic is presented in Fig. 3 in a number of figures where the wallet pulls the missing blocks from the trusted node.
 
 ![Fig. 3. The logic behind applying blocks in pull mechanism](ApplyingBlocks-Rollback-After-Decoupling-Byron/WalletTrustedNodeInteraction.png)
 
-The rollback an also be accomodated as part of the logic aside of applying blocks logic. The idea is presented in Fig. 4.
+
+## Rollback
+The rollback can also be accommodated as an extension of the logic of new blocks application presented above. The idea is presented in Fig. 4.
 
 ![Fig. 4. The logic behind rollback in pull mechanism](ApplyingBlocks-Rollback-After-Decoupling-Byron/WalletTrustedNodeRollback.png)
