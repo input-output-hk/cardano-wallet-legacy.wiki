@@ -96,6 +96,14 @@ and to see the wallet utxo:
 cardano-cli wallet utxos TestWallet
 ```
 
+### Generate BIP-44 Addresses
+
+- Follow the steps above to install and setup the `cardano-cli`
+- Run `$ cardano-cli wallet create myWallet`
+- Run `$ cardano-cli wallet attach myWallet mainnet` (provided there's a blockchain created named `mainnet`)
+- Run `$ cardano-cli wallet address 0 0` to generate an address with account index 0' and address index 0
+- Note that, addresses are by default, generated on the external chain and addresses can be generated on the internal chain by passing `--internal` to the command above. 
+
 ## Running a cardano node (TODO use nix)
 
 ### Compiling the node
