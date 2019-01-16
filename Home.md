@@ -25,3 +25,4 @@
 - [Cardano UTxO Wallet - Simple Implementation](Cardano-UTxO-Wallet---Simple-Implementation)
 - [Working with cardano-cli](Working-with-cardano-cli)
 - [Building and Running a wallet node](Building-and-Running-a-wallet-node)
+- [Working with the wallet API](Working-with-the-wallet-API)
