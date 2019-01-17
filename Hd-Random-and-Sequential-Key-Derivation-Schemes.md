@@ -244,9 +244,9 @@ let accPubKRnd = derivePublicKey accPrivKRnd
 Here, we derive the public key for account index 0 (since accounts are "hardened", we use `firstHardened`) and address index 0:
 
 ```
- let accPubKSeq = fst $ Universum.fromMaybe (error "boo!") $ 
- 				deriveAddressKeyPair emptyPassphrase eskSeq firstHardened ExternalChain 0
+let accPrivKSeq = Universum.fromMaybe (error "oops") $ deriveAccountPrivateKey emptyPassphrase eskRnd firstHardened
 
+let accPubKSeq = derivePublicKey accPrivKSeq
 ```
 
 ### Format a PublicKey as Base64
