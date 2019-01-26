@@ -24,6 +24,6 @@
 - [Applying blocks and rollback - pull mechanism (Byron era)](ApplyingBlocks-Rollback-After-Decoupling-Byron)
 - [Cardano UTxO Wallet - Simple Implementation](Cardano-UTxO-Wallet---Simple-Implementation)
 - [Working with cardano-cli](Working-with-cardano-cli)
-- [Building and Running a wallet node](Building-and-Running-a-wallet-node)
+- [Building, Running and Testing a wallet node](Building-Running-and-Testing-a-wallet-node)
 - [Working with the wallet API](Working-with-the-wallet-API)
 - [Hd Random and Sequential Key Derivation Schemes](Hd-Random-and-Sequential-Key-Derivation-Schemes)
