@@ -75,6 +75,8 @@ $ stack exec cardano-generate-mnemonic
 
 ## Testing wallet-node attached to mainnet setup
 
+### Push mechanism based on readerT, right now default one
+
 Starting wallet and node attached to mainnet can be realized by calling :
 ```
 $ cd cardano-wallet
@@ -98,10 +100,57 @@ $ stack exec -- cardano-wallet-server   \
     --wallet-rebuild-db
 ```
 
-Both node and wallet db are empty and the node starts from scratch to sync with mainnet (see Fig 1).
+Both node and wallet dbs are empty and the node starts from scratch to sync with mainnet (see Fig 1).
 
-![Fig. 1. The situation when the new node and wallet start from scratch](Building-Running-and-Testing-a-wallet-node/TestingWalletNode1a.png)
+![Fig. 1. The situation when the new node and wallet start from scratch](Building-Running-and-Testing-a-wallet-node/TestingWalletNode1-push.png)
 
 Fig. 1. The situation when the new node and wallet start from scratch
 
-Node starts to build its database (persisted in )
+The node starts to build its database (persisted in directory indicated in `--db-path` and denoted here with cylinder symbol with block header range that represent the blocks consumed), wallet persists in directory pinpointed by `--wallet-db-path` and presented like for the node - although wallet does not store blocks but its state with sql db and respective checkpoints). In push mechanism, the node holds responsibility for block syncing to a wallet. The wallet subscribes for block syncing to the node. Hence, when the node downloads the batch of blocks the same batch is pushed to the wallet (Fig. 2).
+
+![Fig. 2. The first batch of blocks accommodated by the  node and pushed to the wallet](Building-Running-and-Testing-a-wallet-node/TestingWalletNode2-push.png)
+
+Fig. 2. The first batch of blocks accommodated by the  node and pushed to the wallet
+
+When the wallet-node pair is stopped and then restarted  (notice the absence of `--rebuild-db` and `--wallet-rebuild-db` flags):
+
+```
+$ cd cardano-wallet
+$ stack exec -- cardano-wallet-server   \
+    --configuration-file              ../cardano-sl/lib/configuration.yaml  \
+    --configuration-key               mainnet_dryrun_full   \
+    --db-path                         ../state-mainnet/db   \
+    --node-id                         wallet-node   \
+    --node-tls-ca-cert                ./state-integration/tls/edge/ca.crt   \
+    --node-tls-client-cert            ./state-integration/tls/edge/server.crt   \
+    --node-tls-key                    ./state-integration/tls/edge/server.key  \
+    --system-start                    $(($(date +%s) +10))   \
+    --topology                        ./topology-examples/testnet.yaml   \
+    --wallet-address                  127.0.0.1:8090   \
+    --wallet-db-path                  ../state-mainnet/wallet-db   \
+    --wallet-node-api-address         127.0.0.1:8080 \
+    --tlsca                           ./state-integration/tls/edge/ca.crt  \
+    --tlskey                          ./state-integration/tls/edge/server.key \
+    --tlscert                         ./state-integration/tls/edge/server.crt
+```
+
+the node resumes downloading blocks from what it has in db. The Fig. 3 shows restarting result at time t2. `db` before restart had `h1-h5` state (the wallet likewise) and restarted on top of that, ie., downloading the block with `h6` header and as a consequence persisting `h1-h6` state. The `h6` block was also pushed to the wallet.
+
+![Fig. 3. The restart of the node without databases rebuilding](Building-Running-and-Testing-a-wallet-node/TestingWalletNode3-push.png)
+
+Fig. 3. The restart of the node without databases rebuilding
+
+
+The node db persistence is closely connected with block listener capability and how push mechanism works. If we stop wallet-node pair and replace the node db with `h1-h5` db with wallet db intact and restart wallet-node the node will resume operation as before. It will accomodate `h6` block, persist `h1-h6` state and push `h6` block once again to the wallet. If the wallet is idempotent to apply blocks then this is ok, although superfluous.
+
+The another behavior takes place when the contrary happens. The node has `h1-h6` state persisted and the wallet has, for example, `h1-h3` state persisted - and the wallet-node pair is restarted (Fig. 4).
+
+![Fig. 4. The states of the node and wallet before restart with backfilling](Building-Running-and-Testing-a-wallet-node/TestingWalletNode4-push.png)
+
+Fig. 4. The states of the node and wallet before restart with backfilling
+
+In that case the node retrieves `h6` block and pushes it to the block listener (ie., the wallet). The wallet tries to accommodate the block but detects discontinuity when looking at its persisted state (as the wallet does not persists the blocks, but checkpoints and metadata one has to make sure `h1-h3` refers to other checkpoint than the checkpoint of `h1-h5` to make it happen). The wallet starts-up **backfilling** which downloads backward blocks needed to recreate missing checkpoints (the one it would have when it was synchronized with the node persisted state), then resolves `h6` block and continue operation.
+
+![Fig. 5. Restart with backfilling](Building-Running-and-Testing-a-wallet-node/TestingWalletNode5-push.png)
+
+Fig. 5. Restart with backfilling
