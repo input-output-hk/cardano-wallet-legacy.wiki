@@ -6,7 +6,7 @@
 ## API Documentation
 
 - [cutting-edge: develop](https://input-output-hk.github.io/cardano-wallet/)
-- [latest release: 1.3.2](https://cardanodocs.com/technical/wallet/api/v1/)
+- [archives](https://cardanodocs.com/technical/wallet/api/)
 
 ## QA
 
