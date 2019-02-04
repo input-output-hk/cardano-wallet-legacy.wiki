@@ -1,73 +1,100 @@
-# Building, Running and Testing a wallet node connected to mainnet
+# Building, running and testing a wallet node connected to staging mainnet
 
-## Building the `cardano-wallet` server
+## Prerequisites
 
-```
-$ stack build cardano-wallet:cardano-wallet-server
-
-# macOS
-$ stack build cardano-wallet:cardano-wallet-server --ghc-options=-optl-Wl,-dead_strip_dylibs
-```
-
-## Running the node:
+This guide assumes that you have clones of the `cardano-sl` and `cardano-wallet` repositories within a common parent directory:
 
 ```
-$ cd cardano-wallet
-$ stack exec -- cardano-wallet-server   \
-    --configuration-file              ../cardano-sl/lib/configuration.yaml  \
-    --configuration-key               mainnet_dryrun_full   \
-    --db-path                         ../state-mainnet/db   \
-    --node-id                         wallet-node   \
-    --node-tls-ca-cert                ./state-integration/tls/edge/ca.crt   \
-    --node-tls-client-cert            ./state-integration/tls/edge/server.crt   \
-    --node-tls-key                    ./state-integration/tls/edge/server.key  \
-    --system-start                    $(($(date +%s) +10))   \
-    --topology                        ./topology-examples/testnet.yaml   \
-    --wallet-address                  127.0.0.1:8090   \
-    --wallet-db-path                  ../state-mainnet/wallet-db   \
-    --wallet-node-api-address         127.0.0.1:8080 \
-    --tlsca                           ./state-integration/tls/edge/ca.crt  \
-    --tlskey                          ./state-integration/tls/edge/server.key \
-    --tlscert                         ./state-integration/tls/edge/server.crt \
-    --rebuild-db \
-    --wallet-rebuild-db
+$ git clone https://github.com/input-output-hk/cardano-sl
+$ git clone https://github.com/input-output-hk/cardano-wallet
 ```
 
-Notes:
-
-* we use the `configuration-key` for staging in this example (mainnet_dryrun_full)
-* the "tls" options reuse already generated TLS server certificates for edge node, but can be generated once again with `cardano-sl-tools` (see "Generating TLS certs and mnemonics")
-* we set `--db-path` to a directory of choice. Here, we will have node and wallet dbs persistence (the former one can be specified by `--wallet-db-path`
-* when using `--rebuild-db` and `--wallet-rebuild-db` we urge to start from scratch with node and wallet db persistence, respectively. If we omit any of these options than the respective database will start on top of what was already persisted.
-
-If all is well, now one should be able to querry wallet API:
-
-```
-$ cd cardano-wallet
-$ curl https://127.0.0.1:8090/api/v1/wallets --cert ./state-integration/tls/edge/client.pem --cacert ./state-integration/tls/edge/ca.crt
-```
-
-## Generating new TLS certs and mnemonics
-
-TLS certificates can be generated using :
+## Build `cardano-sl-tools`
 
 ```
 $ cd cardano-sl
-$ stack build cardano-sl-tools
-# macOS
+# Linux:
+$ stack build cardano-sl-tools 
+# macOS:
 $ stack build cardano-sl-tools --ghc-options=-optl-Wl,-dead_strip_dylibs
-
-$ stack exec cardano-x509-certificates -- --server-out-dir ../tls-files --clients-out-dir ../tls-files -k default -c lib/configuration.yaml
 ```
 
-After that we can point to the directory with client and server certs (above `../tls-files`) and use it in "Running the node" (server and ca in running the `cardano-wallet-server`, and client and ca when calling wallet API)
+## Generate new TLS certificates:
+
+```
+mkdir -p ../cardano-wallet/state-staging/tls/{client,server}
+stack exec cardano-x509-certificates -- \
+  --server-out-dir  ../cardano-wallet/state-staging/tls/server \
+  --clients-out-dir ../cardano-wallet/state-staging/tls/client \
+  -k default -c lib/configuration.yaml
+```
+
+## Build the wallet server:
+
+```
+cd ../cardano-wallet
+# Linux:
+$ stack build cardano-wallet:cardano-wallet-server
+# macOS:
+$ stack build cardano-wallet:cardano-wallet-server --ghc-options=-optl-Wl,-dead_strip_dylibs
+```
+
+This step can take some time, especially if you've never built the wallet before.
+
+## Run a node:
+
+If the above steps completed successfully, we should now be ready to run a node!
+
+Issue the following command (from within the `cardano-wallet` directory):
+
+```
+stack exec -- cardano-wallet-server                               \
+  --configuration-key       mainnet_dryrun_full                   \
+  --configuration-file      ../cardano-sl/lib/configuration.yaml  \
+  --db-path                 ./state-staging/db                    \
+  --wallet-db-path          ./state-staging/wallet-db             \
+  --tls-ca-cert             ./state-staging/tls/server/ca.crt     \
+  --tls-node-client-cert    ./state-staging/tls/client/client.crt \
+  --tls-node-client-key     ./state-staging/tls/client/client.key \
+  --tls-wallet-server-cert  ./state-staging/tls/server/server.crt \
+  --tls-wallet-server-key   ./state-staging/tls/server/server.key \
+  --topology                ./topology-examples/testnet.yaml      \
+  --system-start            $(($(date +%s) +10))                  \
+  --node-id                 wallet-node                           \
+  --node-api-address        127.0.0.1:8080                        \
+  --wallet-api-address      127.0.0.1:8090                        \
+  --wallet-doc-address      127.0.0.1:8100                        \
+  --rebuild-db                                                    \
+  --wallet-rebuild-db
+```
+Notes:
+
+* When running for the first time, we ask the server to build both the node and wallet databases (with the `--rebuild-db` and `--wallet-rebuild-db` options respectively). These options can be omitted on further runs, in which case the existing databases will be reused.
+
+* With the above command, the node API, wallet API and wallet documentation servers will listen on `localhost` (`127.0.0.1`) only. If instead you want to connect from another machine, change `127.0.0.1` to `0.0.0.0`.
+
+* In the above example, we connect to the staging main net (`configuration-key` is set to `mainnet_dryrun_full`)
+
+* The `--db-path` and `--wallet-db-path` options can actually point to any directory of choice. By specifying them, we have required that both node and wallet DBs will use persistent storage.
+
+## Querying the wallet API
+
+If all is well, we should now be able to query the wallet API:
+
+```
+$ curl https://127.0.0.1:8090/api/v1/wallets --cert ./state-integration/tls/edge/client.pem --cacert ./state-integration/tls/edge/ca.crt
+```
+
+## Generating new mnemonics
 
 Mnemonics (needed for example when creating wallet) can be generated using :
 
 ```
 $ cd cardano-sl
+
+# Linux:
 $ stack build cardano-sl-tools
-# macOS
+# macOS:
 $ stack build cardano-sl-tools --ghc-options=-optl-Wl,-dead_strip_dylibs
 
 $ stack exec cardano-generate-mnemonic
