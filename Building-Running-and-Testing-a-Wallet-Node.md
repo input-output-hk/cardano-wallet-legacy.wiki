@@ -82,7 +82,7 @@ Notes:
 If all is well, we should now be able to query the wallet API:
 
 ```
-$ curl https://127.0.0.1:8090/api/v1/wallets --cert ./state-integration/tls/edge/client.pem --cacert ./state-integration/tls/edge/ca.crt
+$ curl https://127.0.0.1:8090/api/v1/wallets --cert ./state-staging/tls/edge/client.pem --cacert ./state-staging/tls/edge/ca.crt
 ```
 
 ## Generating new mnemonics
@@ -112,17 +112,17 @@ $ stack exec -- cardano-wallet-server   \
     --configuration-key               mainnet_dryrun_full   \
     --db-path                         ../state-mainnet/db   \
     --node-id                         wallet-node   \
-    --node-tls-ca-cert                ./state-integration/tls/edge/ca.crt   \
-    --node-tls-client-cert            ./state-integration/tls/edge/server.crt   \
-    --node-tls-key                    ./state-integration/tls/edge/server.key  \
+    --node-tls-ca-cert                ./state-staging/tls/edge/ca.crt   \
+    --node-tls-client-cert            ./state-staging/tls/edge/server.crt   \
+    --node-tls-key                    ./state-staging/tls/edge/server.key  \
     --system-start                    $(($(date +%s) +10))   \
     --topology                        ./topology-examples/testnet.yaml   \
     --wallet-address                  127.0.0.1:8090   \
     --wallet-db-path                  ../state-mainnet/wallet-db   \
     --wallet-node-api-address         127.0.0.1:8080 \
-    --tlsca                           ./state-integration/tls/edge/ca.crt  \
-    --tlskey                          ./state-integration/tls/edge/server.key \
-    --tlscert                         ./state-integration/tls/edge/server.crt \
+    --tlsca                           ./state-staging/tls/edge/ca.crt  \
+    --tlskey                          ./state-staging/tls/edge/server.key \
+    --tlscert                         ./state-staging/tls/edge/server.crt \
     --rebuild-db \
     --wallet-rebuild-db
 ```
@@ -148,17 +148,17 @@ $ stack exec -- cardano-wallet-server   \
     --configuration-key               mainnet_dryrun_full   \
     --db-path                         ../state-mainnet/db   \
     --node-id                         wallet-node   \
-    --node-tls-ca-cert                ./state-integration/tls/edge/ca.crt   \
-    --node-tls-client-cert            ./state-integration/tls/edge/server.crt   \
-    --node-tls-key                    ./state-integration/tls/edge/server.key  \
+    --node-tls-ca-cert                ./state-staging/tls/edge/ca.crt   \
+    --node-tls-client-cert            ./state-staging/tls/edge/server.crt   \
+    --node-tls-key                    ./state-staging/tls/edge/server.key  \
     --system-start                    $(($(date +%s) +10))   \
     --topology                        ./topology-examples/testnet.yaml   \
     --wallet-address                  127.0.0.1:8090   \
     --wallet-db-path                  ../state-mainnet/wallet-db   \
     --wallet-node-api-address         127.0.0.1:8080 \
-    --tlsca                           ./state-integration/tls/edge/ca.crt  \
-    --tlskey                          ./state-integration/tls/edge/server.key \
-    --tlscert                         ./state-integration/tls/edge/server.crt
+    --tlsca                           ./state-staging/tls/edge/ca.crt  \
+    --tlskey                          ./state-staging/tls/edge/server.key \
+    --tlscert                         ./state-staging/tls/edge/server.crt
 ```
 
 the node resumes downloading blocks from what it has in db. The Fig. 3 shows restarting result at time t2. `db` before restart had `h1-h5` state (the wallet likewise) and restarted on top of that, ie., downloading the block with `h6` header and as a consequence persisting `h1-h6` state. The `h6` block was also pushed to the wallet.
