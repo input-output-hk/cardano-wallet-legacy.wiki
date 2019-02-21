@@ -151,7 +151,9 @@ Let's have a look at the auto-generated output:
                  the location name contained invalid characters" }
   , "404" : { "description" : "`locationName` not found" } }
 ```
-The `400` section now contains what we want, however, the `404` section is unwanted. Recall that this is generated automatically by `servant-swagger`.
+The `400` section now contains what we want.
+
+However, the `404` section is unwanted. Recall that this is generated automatically by `servant-swagger`. How can we solve this?
 
 ## Removing default errors from the generated Swagger output
 
