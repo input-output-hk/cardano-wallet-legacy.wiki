@@ -62,8 +62,8 @@ By default, the generated Swagger output includes a 404 error (not found):
     , "produces" : ["application/json;charset=utf-8"] } }
 ```
 In the above example:
-1. The generated errors are **inappropriate**. Since we're adding a new location (and not looking up an existing location), this endpoint will never actually return `404`.
-2. The generated errors are **incomplete**. We'd like to perform various validation checks on the new location name, and possibly return a `400` error if validation fails. However, this isn't included in the generated Swagger output.
+1. The generated error is **inappropriate**. Since we're adding a new location (and not looking up an existing location), we don't want to ever return a `404`.
+2. The error we really want is **missing**. We'd like to perform various validation checks on the new location name, and possibly return a `400` error if validation fails. However, this isn't included in the generated Swagger output.
 
 # What do we really want?
 
