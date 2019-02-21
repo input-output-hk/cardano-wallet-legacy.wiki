@@ -100,7 +100,7 @@ data LocationNameTooShortError = LocationNameTooShortError
 data LocationNameHasInvalidCharsError = LocationNameHasInvalidCharsError
   deriving (Eq, Generic, Read, Show)
 ```
-It's possible to assign specific response codes to individual exceptions. In our example, both exceptions will share the same response code `400` (bad request):
+It's possible to assign specific response codes to individual exceptions by defining [`ErrStatus`](http://hackage.haskell.org/package/servant-checked-exceptions-core-2.0.0.0/docs/Servant-Checked-Exceptions-Internal-Servant-API.html#t:ErrStatus) instances. In our example, both exceptions will share the same response code `400` (bad request):
 ```Haskell
 instance ErrStatus LocationNameHasInvalidCharsError where
   toErrStatus _ = toEnum 400
