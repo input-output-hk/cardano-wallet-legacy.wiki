@@ -85,7 +85,7 @@ We'd ideally like for the `"responses"` section to reflect the above modes of fa
 
 The [`servant-checked-exceptions`](http://hackage.haskell.org/package/servant-checked-exceptions) package defines the [`Throws` combinator](http://hackage.haskell.org/package/servant-checked-exceptions-core-2.0.0.0/docs/Servant-Checked-Exceptions-Internal-Servant-API.html#t:Throws), making it possible to specify individual exceptions as part of the endpoint definition.
 
-Let's have a look how we might use the `Throws` combinator to define our modes of failure:
+Let's have a look at how we might use the `Throws` combinator to define our modes of failure:
 ```Haskell
 type AddLocation = "location"
   :> "add"
@@ -100,6 +100,8 @@ data LocationNameTooShortError = LocationNameTooShortError
 data LocationNameHasInvalidCharsError = LocationNameHasInvalidCharsError
   deriving (Eq, Generic, Read, Show)
 ```
+The above type specifies an endpoint that can throw two different types of exception.
+
 It's possible to assign specific response codes to individual exceptions by defining [`ErrStatus`](http://hackage.haskell.org/package/servant-checked-exceptions-core-2.0.0.0/docs/Servant-Checked-Exceptions-Internal-Servant-API.html#t:ErrStatus) instances. In our example, both exceptions will share the same response code `400` (bad request):
 ```Haskell
 instance ErrStatus LocationNameHasInvalidCharsError where
