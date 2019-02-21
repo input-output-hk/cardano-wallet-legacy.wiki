@@ -4,6 +4,7 @@
 2. [Background](#background)
 3. [Example](#example)
 4. [What do we really want?](#what-do-we-really-want)
+5. [How can we achieve this?](#how-can-we-achieve-this)
 
 # Motivation
 
