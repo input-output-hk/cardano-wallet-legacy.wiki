@@ -166,7 +166,7 @@ Let's have a look at the auto-generated output:
 ```
 The `400` section now contains what we want.
 
-However, the `404` section is unwanted. Recall that this is generated automatically by `servant-swagger`. How can we remove this default error response?
+However, the unwanted `404` section is still there. Recall that this is generated automatically by `servant-swagger`. How can we remove this default error response?
 
 ## Removing default errors from the generated Swagger output
 
