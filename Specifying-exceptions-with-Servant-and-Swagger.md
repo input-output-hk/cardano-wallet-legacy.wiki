@@ -1,6 +1,6 @@
 # Contents
 
-* [Motivation](#motivation)
+* [Goal](#goal)
 * [Background](#background)
 * [Example](#example)
 * [What do we really want?](#what-do-we-really-want)
@@ -9,9 +9,9 @@
     * [Removing default errors from the generated Swagger output](#removing-default-errors-from-the-generated-swagger-output)
 * [Complete working example project](#complete-working-example-project)
 
-# Motivation
+# Goal
 
-Be able to exert fine-grained control over errors defined in our Swagger API specification.
+To be able to exert fine-grained control over errors defined in Swagger API specifications.
 
 # Background
 
@@ -180,6 +180,8 @@ Currently, `servant-swagger` doesn't provide a way to disable the generation of 
 
 # Complete working example project
 
-See the following example project for a complete working example.
+See the following example project for a complete working example:
 
 https://github.com/jonathanknowles/servant-checked-exceptions-example
+
+Note that the above example also uses a **patched** version of `servant-client`, to allow pattern matching on error responses with the `catchesEnvelope` function.
