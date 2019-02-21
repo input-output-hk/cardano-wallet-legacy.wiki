@@ -26,9 +26,9 @@ Swagger makes it possible to specify that an endpoint can return one or more err
   , "404" : { "description" : "a matching location was not found" }
 ```
 
-By default, Servant doesn't provide a way for API authors to manually specify errors they might wish to return. However, this might be desirable: consider the case where you'd like to perform extra validation and reject input based on constraints that are not conveniently expressible in the Haskell type system.
+By default, Servant doesn't provide a way for API authors to manually specify errors they might wish to return. However, this might be desirable: consider the case where you'd like to perform validation based on constraints that are not conveniently expressible in the Haskell type system. In this case, you would reject input at run-time, but this would typically not be reflected in the Servant type.
 
-Since Servant itself doesn't provide a way for API authors to manually specify errors, `servant-swagger` takes the approach of **auto-generating** errors when various Servant combinators appear in the API. For example, when a `Capture` combinator is used, `servant-swagger` automatically inserts a `404` (not found) error in the generated Swagger output.
+Since Servant itself doesn't provide a way to manually specify errors, and since it is typical to define errors when writing a Swagger specification, `servant-swagger` takes the approach of **auto-generating** errors when various Servant combinators appear in the API. For example, when a `Capture` combinator is used, `servant-swagger` automatically inserts a `404` (not found) error in the generated Swagger output.
 
 However, auto-generation of error responses has two problems:
 1. The generated error responses are sometimes **incomplete**.
