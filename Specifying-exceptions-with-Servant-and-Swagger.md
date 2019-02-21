@@ -65,9 +65,10 @@ We'd ideally like for the `"responses"` section to reflect this:
 "responses" :
   { "200" : { "schema" : { "$ref" : "#/definitions/Location" }
             , "description" : "the added location" }
-  , "400" : { "description" : "the location name was too short
-                               OR
-                               the location name contained invalid characters" } }
+  , "400" : { "description" : 
+                "the location name was too short
+                 OR
+                 the location name contained invalid characters" } }
 ```
 ## How can we achieve this?
 
