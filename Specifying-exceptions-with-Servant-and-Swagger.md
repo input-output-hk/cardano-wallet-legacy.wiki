@@ -3,6 +3,7 @@
 1. [Motivation](#motivation)
 2. [Background](#background)
 3. [Example](#example)
+4. [What do we really want?](#what-do-we-really-want)
 
 # Motivation
 
