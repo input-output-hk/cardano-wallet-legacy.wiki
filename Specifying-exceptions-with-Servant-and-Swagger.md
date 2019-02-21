@@ -1,3 +1,9 @@
+# Contents
+
+1. [Motivation](#motivation)
+2. [Background](#background)
+3. [Example](#example)
+
 # Motivation
 
 Be able to exert fine-grained control over errors defined in our Swagger API specification.
