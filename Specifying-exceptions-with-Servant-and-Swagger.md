@@ -95,7 +95,6 @@ instance ErrStatus LocationNameTooShortError where
   toErrStatus _ = toEnum 400
 ```
 For client code that's written in Haskell, the `servant-checked-exceptions` library provides the very useful [`catchesEnvelope`](hackage.haskell.org/package/servant-checked-exceptions-core/docs/Servant-Checked-Exceptions-Internal-Envelope.html#v:catchesEnvelope) function, allowing the caller to perform exception case analysis on values returned by an API.
-```
 
 So far so good. However there are two problems that we need to solve:
 1. `servant-swagger` doesn't know what to do with the `Throws` combinator.
