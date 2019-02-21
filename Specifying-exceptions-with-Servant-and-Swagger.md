@@ -1,6 +1,6 @@
 # Motivation
 
-Gain fine-grained control over errors defined in our Swagger API specification.
+Be able to exert fine-grained control over errors defined in our Swagger API specification.
 
 # Background
 
