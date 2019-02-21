@@ -6,7 +6,7 @@ Be able to exert fine-grained control over errors defined in our Swagger API spe
 
 Our API is defined in Haskell with [Servant](https://haskell-servant.github.io/), and translated into [Swagger](https://swagger.io/) format using the [`servant-swagger`](http://hackage.haskell.org/package/servant-swagger) library. 
 
-Swagger makes it possible to specify that an endpoint can return one or more errors. For example, the following endpoint can return a `404` (not found) error:
+Swagger makes it possible to specify that an endpoint can return one or more errors. For example, the following specification states that the endpoint can return a `404` (not found) error:
 
 ```JSON
 "responses" :
@@ -54,13 +54,13 @@ In the above example:
 1. The generated errors are **inappropriate**. Since we're adding a new location (and not looking up an existing location), this endpoint will never actually return `404`.
 2. The generated errors are **incomplete**. We'd like to perform various validation checks on the new location name, and possibly return a `400` error if validation fails. However, this isn't indicated by the generated Swagger output.
 
-## What we really want
+# What do we really want?
 
 Suppose that adding a `Location` can fail in two ways, either because:
 * the location name is too short; or
 * the location name contains invalid characters.
 
-We'd ideally like for the `"responses"` section to reflect this:
+We'd ideally like for the `"responses"` section to reflect the above modes of failure:
 ```JSON
 "responses" :
   { "200" : { "schema" : { "$ref" : "#/definitions/Location" }
@@ -70,9 +70,9 @@ We'd ideally like for the `"responses"` section to reflect this:
                  OR
                  the location name contained invalid characters" } }
 ```
-## How can we achieve this?
+# How can we achieve this?
 
-The `servant-checked-exceptions` package defines the `Throws` combinator, making it possible to specify individual exceptions as part of the endpoint definition:
+The `servant-checked-exceptions` package defines the `Throws` combinator, making it possible to specify individual exceptions as part of the endpoint definition.
 ```Haskell
 type AddLocation = "location"
   :> "add"
@@ -100,5 +100,51 @@ So far so good. However there are two problems that we need to solve:
 1. `servant-swagger` doesn't know what to do with the `Throws` combinator.
 2. `servant-swagger` inserts its own default error response codes.
 
+## 1. Adding custom errors to the auto-generated Swagger output
 
+Recall that Swagger error definitions include a description:
+```JSON
+"400" : { "description" : "the location name was too short" } 
+```
+By default, `servant-checked-exceptions` doesn't provide a way to define descriptions for exceptions. We can solve this by defining our own `ErrDescription` class, and providing instances:
+```Haskell
+class ErrDescription e where
+  toErrDescription :: e -> Text
 
+instance ErrDescription LocationNameHasInvalidCharsError where
+  toErrDescription _ =
+    "the location name contained non-alphabetic characters"
+instance ErrDescription LocationNameTooShortError where
+  toErrDescription _ =
+    "the location name was too short"
+```
+To include these descriptions in the generated Swagger output, we need to define a new instance of the [`HasSwagger`](http://hackage.haskell.org/package/servant-swagger-1.1.7/docs/Servant-Swagger-Internal.html) type class:
+```Haskell
+type IsErr err = (ErrDescription err, ErrStatus err)
+
+instance (IsErr err, HasSwagger sub) => HasSwagger (Throws err :> sub)
+  where
+    toSwagger _ = 
+      toSwagger (Proxy :: Proxy sub) &
+        setResponseWith   
+          (\old _ -> addDescription old)  
+          (fromEnum $ toErrStatus (undefined :: err)) 
+          (return $ mempty & description .~ errDescription)   
+        where 
+          addDescription = description %~ ((errDescription <> " OR ") <>) 
+          errDescription = toErrDescription (undefined :: err)
+```
+Note that in the above instance, if multiple errors share the same response code, then we concatenate together the descriptions, separating the descriptions with `" OR "`.
+
+Let's have a look at the auto-generated output:
+```JSON
+"responses" :
+  { "200" : { "schema" : { "$ref" : "#/definitions/Location" }
+            , "description" : "the added location" }
+  , "400" : { "description" : 
+                "the location name was too short
+                 OR
+                 the location name contained invalid characters" }
+  , "404" : { "description" : "`locationName` not found" } }
+```
+The `400` section now contains what we want, however, there's still the matter of the superfluous `404` section, which was generated automatically by `servant-swagger`.
