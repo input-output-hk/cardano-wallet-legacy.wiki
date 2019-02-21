@@ -28,3 +28,4 @@
 - [Working with the wallet API](Working-with-the-wallet-API)
 - [Hd Random and Sequential Key Derivation Schemes](Hd-Random-and-Sequential-Key-Derivation-Schemes)
 - [About Coin Selection](Coin-Selection)
+- [Specifying exceptions with Servant and Swagger](Specifying-exceptions-with-Servant-and-Swagger)
