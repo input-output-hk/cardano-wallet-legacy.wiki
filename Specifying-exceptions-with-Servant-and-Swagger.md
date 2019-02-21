@@ -174,7 +174,7 @@ Currently, `servant-swagger` doesn't provide a way to disable the generation of 
 
 1. Provide a patch to `servant-swagger` that adds a configuration option to disable the generation of default error responses. See [here](https://github.com/jonathanknowles/servant-swagger/tree/jonathanknowles/disable-default-error-responses) for a simple fork that disables all default error responses.
 
-2. Define a new alterative `Capture` operator and associated `HasSwagger` instances that don't generated default error responses. The downside is that this might require us to define instances for multiple other type classes.
+2. Define a new alternative `Capture` operator and associated `HasSwagger` instances that don't generated default error responses. The downside is that this might require us to define instances for multiple other type classes.
 
 3. Amend the `HasSwagger` instance of `Throws` to detect and erase any default error responses. This solution would be rather brittle, as it would require the `Throws` combinator to appear at a particular place in endpoint definition.
 
