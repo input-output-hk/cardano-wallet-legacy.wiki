@@ -5,8 +5,8 @@
 * [Example](#example)
 * [What do we really want?](#what-do-we-really-want)
 * [How can we achieve this?](#how-can-we-achieve-this)
-    * [Adding custom errors to the generated Swagger output](#adding-custom-errors-to-the-generated-swagger-output)
-    * [Removing default errors from the generated Swagger output](#removing-default-errors-from-the-generated-swagger-output)
+* [Adding custom errors to the generated Swagger output](#adding-custom-errors-to-the-generated-swagger-output)
+* [Removing default errors from the generated Swagger output](#removing-default-errors-from-the-generated-swagger-output)
 * [Complete working example project](#complete-working-example-project)
 
 # Goal
