@@ -72,7 +72,9 @@ We'd ideally like for the `"responses"` section to reflect the above modes of fa
 ```
 # How can we achieve this?
 
-The `servant-checked-exceptions` package defines the `Throws` combinator, making it possible to specify individual exceptions as part of the endpoint definition.
+The [`servant-checked-exceptions`](http://hackage.haskell.org/package/servant-checked-exceptions) package defines the [`Throws` combinator](http://hackage.haskell.org/package/servant-checked-exceptions-core-2.0.0.0/docs/Servant-Checked-Exceptions-Internal-Servant-API.html#t:Throws), making it possible to specify individual exceptions as part of the endpoint definition.
+
+Let's have a look how we might use the `Throws` combinator to define our modes of failure:
 ```Haskell
 type AddLocation = "location"
   :> "add"
@@ -82,10 +84,10 @@ type AddLocation = "location"
   :> Capture "locationName" Text
   :> Put '[JSON] Location
 
-data LocationNameTooShortError = LocationNameTooShortError                                                                                                                            
-  deriving (Eq, Generic, Read, Show)                                                                                                                                                  
-data LocationNameHasInvalidCharsError = LocationNameHasInvalidCharsError                                                                                                              
-  deriving (Eq, Generic, Read, Show)  
+data LocationNameTooShortError = LocationNameTooShortError
+  deriving (Eq, Generic, Read, Show)
+data LocationNameHasInvalidCharsError = LocationNameHasInvalidCharsError
+  deriving (Eq, Generic, Read, Show)
 ```
 It's possible to assign specific response codes to individual exceptions. In our example, both exceptions will share the same response code `400` (bad request):
 ```Haskell
