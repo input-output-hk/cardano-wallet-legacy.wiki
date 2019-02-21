@@ -96,11 +96,15 @@ instance ErrStatus LocationNameTooShortError where
 ```
 For client code that's written in Haskell, the `servant-checked-exceptions` library provides the very useful [`catchesEnvelope`](hackage.haskell.org/package/servant-checked-exceptions-core/docs/Servant-Checked-Exceptions-Internal-Envelope.html#v:catchesEnvelope) function, allowing the caller to perform exception case analysis on values returned by an API.
 
-So far so good. However there are two problems that we need to solve:
+So far so good.
+
+However there are two problems that we need to solve:
 1. `servant-swagger` doesn't know what to do with the `Throws` combinator.
 2. `servant-swagger` inserts its own default error response codes.
 
-## 1. Adding custom errors to the auto-generated Swagger output
+In the sections below, we attempt to solve these errors.
+
+## Adding custom errors to the generated Swagger output
 
 Recall that Swagger error definitions include a description:
 ```JSON
@@ -147,4 +151,20 @@ Let's have a look at the auto-generated output:
                  the location name contained invalid characters" }
   , "404" : { "description" : "`locationName` not found" } }
 ```
-The `400` section now contains what we want, however, there's still the matter of the superfluous `404` section, which was generated automatically by `servant-swagger`.
+The `400` section now contains what we want, however, the `404` section is unwanted. Recall that this is generated automatically by `servant-swagger`.
+
+## Removing default errors from the generated Swagger output
+
+Currently, `servant-swagger` doesn't provide a way to disable the generation of default error responses. There are several possible ways to solve this:
+
+1. Provide a patch to `servant-swagger` that adds a configuration option to disable the generation of default error responses. See [here](https://github.com/jonathanknowles/servant-swagger/tree/jonathanknowles/disable-default-error-responses) for a simple fork that disables all default error responses.
+
+2. Amend the `HasSwagger` instance of `Throws` to detect and erase any default error responses. This solution would be rather brittle, as it would require the `Throws` combinator to appear at a particular place in endpoint definition.
+
+3. Add a new combinator that disables the generation of default error responses. This solution would also be rather brittle, as it would require the new combinator to appear at a particular place in the endpoint definition.
+
+# Complete working example project
+
+See the following example project for a complete working example.
+
+https://github.com/jonathanknowles/servant-checked-exceptions-example
