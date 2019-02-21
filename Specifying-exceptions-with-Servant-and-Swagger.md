@@ -25,7 +25,7 @@ However, auto-generation of error responses has two problems:
 
 # Example
 
-Consider the following endpoint, allowing the caller to add a new location to a location database:
+Consider the following endpoint, allowing the caller to add a new `Location` to a location database:
 
 ```Haskell
 type AddLocation = "location" 
@@ -53,3 +53,45 @@ By default, the generated Swagger output includes a 404 error (not found):
 In the above example:
 1. The generated errors are **inappropriate**. Since we're adding a new location (and not looking up an existing location), this endpoint will never actually return `404`.
 2. The generated errors are **incomplete**. We'd like to perform various validation checks on the new location name, and possibly return a `400` error if validation fails. However, this isn't indicated by the generated Swagger output.
+
+## What we really want
+
+Suppose that adding a `Location` can fail in two ways, either because:
+* the location name is too short; or
+* the location name contains invalid characters.
+
+We'd ideally like for the `"responses"` section to reflect this:
+```JSON
+"responses" :
+  { "200" : { "schema" : { "$ref" : "#/definitions/Location" }
+            , "description" : "the added location" }
+  , "400" : { "description" : "the location name was too short
+                               OR
+                               the location name contained invalid characters" } }
+```
+## How can we achieve this?
+
+The `servant-checked-exceptions` package defines the `Throws` combinator, making it possible to specify individual exceptions as part of the endpoint definition:
+```Haskell
+type AddLocation = "location"
+  :> "add"
+  :> Summary "Add a new location"
+  :> Throws LocationNameHasInvalidCharsError
+  :> Throws LocationNameTooShortError
+  :> Capture "locationName" Text
+  :> Put '[JSON] Location
+
+data LocationNameTooShortError = LocationNameTooShortError                                                                                                                            
+  deriving (Eq, Generic, Read, Show)                                                                                                                                                  
+data LocationNameHasInvalidCharsError = LocationNameHasInvalidCharsError                                                                                                              
+  deriving (Eq, Generic, Read, Show)  
+```
+It's possible to assign specific response codes to individual exceptions. In our example, both exceptions will share the same response code `400` (bad request):
+```Haskell
+instance ErrStatus LocationNameHasInvalidCharsError where
+  toErrStatus _ = toEnum 400
+instance ErrStatus LocationNameTooShortError where
+  toErrStatus _ = toEnum 400
+```
+
+
