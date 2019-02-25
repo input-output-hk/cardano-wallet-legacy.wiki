@@ -19,4 +19,10 @@
 
 # Wallet Backend Specifications
 
+<details>
+  <summary>Test Question</summary>
+
+  Some interesting details of this test question.
+</details>
+
 # Address Derivation à la BIP-44
