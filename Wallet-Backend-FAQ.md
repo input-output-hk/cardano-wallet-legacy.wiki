@@ -54,3 +54,4 @@ Wallet Backend specifications, the notation is inspired from the [Z notation](ht
   <summary>Are we going to support the old Random derivation scheme forever?</summary>
 
   Short answer: yes. Though, we don't necessarily have to support a full set of features for wallets using an old derivation scheme in order to encourage users to migrate to the sequential scheme (a.k.a BIP-44). Most probably, we will forever have to support the old derivation scheme and a few features like tracking of the wallet UTxO and balance, and, allowing funds to be migrated to a wallet using the sequential scheme.
+</details>
