@@ -20,6 +20,13 @@
 # Wallet Backend Specifications
 
 <details>
+  <summary>Where do the various notations come from?</summary>
+  
+  Like often in Maths, notations are described within the context of the paper with some a priori hypotheses. For the 
+Wallet Backend specifications, the notation is inspired from the [Z notation](https://en.wikipedia.org/wiki/Z_notation) in a slightly more lightweight form. 
+</details>
+
+<details>
   <summary>What is <code>dom</code> from <strong>Lemma 2.1</strong></summary>
   
   There are multiple occurrences in the spec of expressions like: `(dom u ∩ ins) ◃ u`. The meaning of `dom u` isn't quite clearly defined anywhere but refers to the set of keys from the mapping defined by `u: txin ↦ txout`. Hence, 
