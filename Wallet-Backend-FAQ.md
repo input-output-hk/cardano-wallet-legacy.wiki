@@ -25,7 +25,7 @@
   There are multiple occurrences in the spec of expressions like: `(dom u ∩ ins) ◃ u`. The meaning of `dom u` isn't quite clearly defined anywhere but refers to the set of keys from the mapping defined by `u: txin ↦ txout`. Hence, 
 `dom u` refers to all `txin` available in `u`. 
 
-  In Haskell, this boils down to:
+  In Haskell, this translates to:
 
   ```hs
   class Dom a where
