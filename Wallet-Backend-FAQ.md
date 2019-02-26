@@ -47,6 +47,12 @@ Wallet Backend specifications, the notation is inspired from the [Z notation](ht
   ```
 </details>
 
+<details>
+    <summary>How do I interpret <code>(Ix -> TxOut)</code> in the definition of <code>Tx</code> in fig. 1?</summary>
+ 
+In the current wallet implementation it corresponds to <code>NonEmpty TxOut</code>.
+</details>
+
 
 # Address Derivation à la BIP-44
 
