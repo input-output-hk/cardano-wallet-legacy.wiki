@@ -14,6 +14,11 @@
 - [Integration Tests](Integration-Tests)
 - [Testing Yoroi and Cardano wallet](Testing-Yoroi-and-Cardano-wallet)
 
+## Minimal Viable Wallet
+
+- [Haskell Styleguide][Styleguide]
+- [Wallet Backend FAQ][Wallet-Backend-FAQ]
+
 ## Knowledge Base
 
 - [Relating the Wallet Specification to Cardano](Relating-the-Wallet-Specification-to-Cardano)
