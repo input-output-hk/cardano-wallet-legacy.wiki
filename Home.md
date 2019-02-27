@@ -1,7 +1,7 @@
 ## Team
 
 - [Members](https://github.com/orgs/input-output-hk/teams/wallet-backend)
-- [Development Process](Development-Process)
+- [Development Process](Development-Process-(old))
 
 ## API Documentation
 
@@ -16,6 +16,8 @@
 
 ## Minimal Viable Wallet
 
+- [Development Process](Development-Process)
+- [Blackboard](Blackboard)
 - [Coding Standards](Coding-Standards)
 - [Wallet Backend FAQ](Wallet-Backend-FAQ)
 
