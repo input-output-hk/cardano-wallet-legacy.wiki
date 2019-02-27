@@ -1,8 +1,4 @@
-# Wallet Backend - Software Development Manifesto
-
-The team follows a methodology known as [extreme programming][xp] which can be
-summarized as follows:
-
+The team follows a methodology known as [extreme programming][xp] which can be summarized as follows:
 
 ## Planning
 
