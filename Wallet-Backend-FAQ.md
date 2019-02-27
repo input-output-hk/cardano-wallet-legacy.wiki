@@ -73,18 +73,41 @@ formal spec so that it will match the new new wallet implementation?
 # Coin selection
 
 <details>
-  <summary>Number of transaction outputs > number available UTxO ?</summary>
+  <summary>How many outputs can a single transaction have?</summary>
 
-From [Coin Selection](Coin-Selection#multi-output-transactions):
-> Cardano only allows a given UTXO to cover at most one single transaction output. As a result, when the number of transaction outputs is greater than the number of available UTXOs, the API returns a 'UTXONotEnoughFragmented' error.
+  It depends. To make a transaction, our implementation currently select UTxO from the available UTxO in the wallet in order to cover for the output requested in a transaction. For every output, the wallet actually creates two outputs: 
 
-**Question**: I don't understand. A transaction would often have two outputs (one for a change address) and a single input (UTxO).
+  - The actual output to a target address 
+  - A change output to a change address of the source wallet 
+
+  Also, in practice, we strive to make these two outputs relatively equivalent in size, such that one cannot easily guess the change output from the actual one by looking at the transaction; enforcing therefore some privacy for users.
+
+  Incidentally, we do consider every requested output in a transaction as an independent problem. This means that a single UTxO can only cover for one of the output (and will in practice, tend to be twice as big, such that we can generate an equivalent corresponding change output). As a consequence, in order to make a transaction to three target outputs, one needs to have at least three UTxOs that are big enough to cover all three outputs independently. 
+
+  Finally, it's important to notice that the fee calculation runs **after** the coin selection and is divvied across all change outputs. So in practice, the UTxOs only need to independently cover for outputs, but are considered together when adjusting for fees.
+
+  A few examples to make this more concrete (in the scenario below, fees are ~`180000`):
+
+  ```
+  // Both UTxOs can separately cover fee and outputs
+  Available UTxO:  [200000, 200000]
+  Payment Distribution: [14, 42]
+  Result: Ok
+
+  // 2 UTxOs, each cannot separately cover fee and outputs, but jointly can
+  Available UTxO: [100000, 100000]
+  Payment Distribution: [14, 42]
+  Result: Ok
+
+  // Single UTxOs, big enough to cover for total requested amount & fee, but multiple outputs
+  Available UTxO: [400000]
+  Payment Distribution: [14, 42]
+  Result: Error - UTxO not enough fragmented
+  ```
 </details>
 
 <details>
   <summary>What is the security issue with re-using addresses?</summary>
 
-Relating to [Grouping policy](Coin-Selection#grouping-policy).
-
-**Question**: I would like to clarify the actual security issue with re-using addresses. Is it a privacy issue, so that addresses belonging to the same wallet cannot be associated with each other? I'm guessing it is, because by using all coins at an address, and making the change amount roughly equal to the transaction amount, then it's difficult to determine which transaction output is the change address. Are there any other security issues with re-using addresses?
+  In practice, there's none.
 </details>
