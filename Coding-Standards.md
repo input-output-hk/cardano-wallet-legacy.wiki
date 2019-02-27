@@ -65,7 +65,7 @@ mkMagicalBlock
   :: MagicProtocolId                     -- A unique key specifying a magic protocol.
   -> MagicType                           -- The type of magic used in this block signing.
   -> MagicalKey                          -- The magical key used in this block signing.
-  -> Maybe Delegation.MagicalCertificate -- A magical certificate of delegation in case the 'MagicalKey' does not have the right to sign this block.
+  -> Maybe Delegation.MagicalCertificate -- A magical certificate of delegation, in case the specified 'MagicalKey' does not have the right to sign this block.
   -> Block
 ```
 ```Haskell
@@ -78,8 +78,8 @@ mkMagicalBlock
   -> MagicalKey
      -- ^ The magical key used in this block signing.
   -> Maybe Delegation.MagicalCertificate
-     -- ^ A magical certificate of delegation in case the 'MagicalKey' does not
-     -- have the right to sign this block.
+     -- ^ A magical certificate of delegation, in case the specified
+     -- 'MagicalKey' does not have the right to sign this block.
   -> Block
 ```
 </details>
