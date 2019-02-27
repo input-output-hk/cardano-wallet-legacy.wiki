@@ -23,7 +23,6 @@ A `.editorconfig` (see https://editorconfig.org/) at the root of the project spe
 
 This file should be parsed and enforced by any contributor's editor. 
 
-
 ## [PROPOSAL] Limit line length to 80 characters
 
 > *Why*
@@ -34,7 +33,7 @@ This file should be parsed and enforced by any contributor's editor.
 
 Source code, including comments, should **not** exceed 80 characters in length.
 
-<details>
+<details><summary>See Details and Examples</summary>
 
 If you find yourself exceeding 80 characters, there are several strategies you can use.
 
