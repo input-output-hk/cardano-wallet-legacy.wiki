@@ -55,10 +55,8 @@ In the current wallet implementation it corresponds to <code>NonEmpty TxOut</cod
 
 <details>
   <summary>Are we going to update the formal specification?</summary>
-
-**Question**: Some elements of the specification are written
-according to the current wallet implementation. Can we simplify the
-formal spec so that it will match the new new wallet implementation?
+  
+  Some elements of the specification are written according to the current wallet implementation. Some parts could be simplified or removed, in particular the bits concerning a few metadata that we won't be implementing until a need for them is made clear. A few bits are also missing from the specifications (like the fact that answering `isOurs` is a stateful operation when dealing with BIP-44, or also, foreign transactions coming from ADA certificates redemption). In the long run, we do want to have the specification updated and proved. 
 </details>
 
 
