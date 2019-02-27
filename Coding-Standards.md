@@ -39,7 +39,7 @@ If you find yourself exceeding 80 characters, there are several strategies you c
 
 ### 1. Wrap code.
 
-By inserting carriage returns in the right place, we can reveal the underlying structure of an expression. Haskell allows you to break up long expressions so that they occur over multiple lines. For example:
+By inserting carriage returns in the right place, we can often reveal the underlying structure of an expression. Haskell allows you to break up long expressions so that they occur over multiple lines. For example:
 
 ```Haskell
 -- BAD
