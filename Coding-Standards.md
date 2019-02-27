@@ -24,6 +24,67 @@ A `.editorconfig` (see https://editorconfig.org/) at the root of the project spe
 This file should be parsed and enforced by any contributor's editor. 
 
 
+## [PROPOSAL] Limit line length to 80 characters
+
+> *Why*
+>
+> * **To maximize readability**. Human eyes find it much harder to scan long lines. For people with less than optimal vision, it's even harder. Narrower code can be read quickly without having to scan from side to side. Although monitors have grown in width and resolution in recent years, human eyes haven't changed.
+> * **To easily view multiple sources side-by-side**. This is particularly important when working on a laptop. With a readable font size of around 11 pt, 80 characters is about half the horizontal distance across a laptop monitor. Trying to fit 90 or 100 characters into the same width requires a smaller font, raising the level of discomfort for people with poorer vision.
+> * **To avoid horizontal scrolling when viewing source code**. When reading most source code, we already have to scroll vertically. Horizontal scrolling means that readers have to move their viewpoint in two dimensions rather than one, which can make your code less accessible.
+
+Source code, including comments, should not exceed 80 characters in length.
+
+<details>
+
+If you find yourself exceeding 80 characters, there are several strategies you can use.
+
+### 1. Wrap code.
+
+By inserting carriage returns in the right place, we can reveal the underlying structure of an expression. Haskell allows you to break up long expressions so that they occur over multiple lines. For example:
+
+```Haskell
+-- BAD
+instance Bi Block where
+  encode block = encodeListLen 3 <> encode (blockHeader block) <> encode (blockBody block) <> encode (blockExtraData block)
+```
+```Haskell
+-- GOOD
+instance Bi Block where
+  encode block =
+    encodeListLen 3
+      <> encode (blockHeader block)
+      <> encode (blockBody block)
+      <> encode (blockExtraData block)
+```
+
+### 2. Place documentation for arguments on the line below, instead of attempting to line things up vertically:
+
+```Haskell
+-- BAD
+mkMagicalBlock
+  :: MagicProtocolId                     -- A unique key specifying a magic protocol.
+  -> MagicType                           -- The type of magic used in this block signing.
+  -> MagicalKey                          -- The magical key used in this block signing.
+  -> Maybe Delegation.MagicalCertificate -- A magical certificate of delegation in case the 'MagicalKey' does not have the right to sign this block.
+  -> Block
+```
+```Haskell
+-- GOOD
+mkMagicalBlock
+  :: MagicProtocolId
+     -- ^ A unique key specifying a magic protocol.
+  -> MagicType
+     -- ^ The type of magic used in this block signing.
+  -> MagicalKey
+     -- ^ The magical key used in this block signing.
+  -> Maybe Delegation.MagicalCertificate
+     -- ^ A magical certificate of delegation in case the 'MagicalKey' does not
+     -- have the right to sign this block.
+  -> Block
+```
+</details>
+
+
 ## [PROPOSAL] No Variable-Length Indentation
 
 > *Why* 
