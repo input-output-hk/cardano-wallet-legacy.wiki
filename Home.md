@@ -16,7 +16,7 @@
 
 ## Minimal Viable Wallet
 
-- [Haskell Style Guide](Haskell-Style-Guide)
+- [Coding Standards](Coding-Standards)
 - [Wallet Backend FAQ](Wallet-Backend-FAQ)
 
 ## Knowledge Base
