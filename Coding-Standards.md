@@ -105,7 +105,7 @@ If your function contains so many levels of nesting that it's hard to keep thing
 </details>
 
 
-## [PROPOSAL] No Variable-Length Indentation
+## [PROPOSAL] Avoid Variable-Length Indentation
 
 > *Why* 
 >
@@ -160,3 +160,43 @@ data MyRecord = MyRecord
     }
 ```
 </details>
+
+
+# Haskell Practices
+
+## [PROPOSAL] Favor `newtype` and tagged type over type-aliases
+
+> **Why**
+>
+> Type-aliases convey a false sense of type-safety. While they usually make things a bit better for the reader, they have a tendency to spread through the code-base transforming those sweet help spot into traps. We can't define proper instances on type aliases, and we treat them as different type whereas they are behind the scene, just another one. 
+
+Instead of writing type aliases, one should favor wrapping up values in newtype when it makes sense, or, have them wrapped into a tagged type with a phantom type to convey some extra meaning while still preserving type safeness. By using newtypes, we actually extend our program vocabulary and increase its robustness.
+
+<details>
+  <summary>See examples</summary>
+
+  ```hs
+  -- GOOD
+  newtype HardenedIndex = HardenedIndex { getHardenedIndex :: Word32 }
+  deriveAccount :: HardenedIndex -> XPrv -> XPrv 
+
+  -- GOOD
+  data Scheme = Seq | Rnd
+  newtype Key (* :: Scheme) = Key { getKey :: XPrv }
+  deriveAccount :: Word32 -> Key 'Seq -> Key 'Seq
+
+  -- GOOD
+  newtype Tagged (* :: Symbol) = Tagged { getTagged :: String }
+  startNode :: Tagged "nodeId" -> IO ()
+
+  -- BAD
+  type HardenedIndex = Word32 
+  deriveAccount :: HardenedIndex -> XPrv -> XPrv 
+  ```
+</details>
+ 
+  
+
+
+
+
