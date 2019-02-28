@@ -88,13 +88,14 @@ Haskell provides convenient support for multi-line string literals:
 
 ```Haskell
 -- BAD
-errorWalletFundsCompletelyExhausted = "The funds in this wallet have been completely spent, and its balance is now zero. Either add more funds to this wallet, or use a different wallet." 
+errorAccountFundsCompletelyExhausted = "The funds in this account have been completely spent, and its balance is now zero. Either add more funds to this account, or use a different account for this transaction." 
 ```
 ```Haskell
 -- GOOD
-errorWalletFundsCompletelyExhausted =
-  "The funds in this wallet have been completely spent, and its balance is now \
-  \zero. Either add more funds to this wallet, or use a different wallet." 
+errorAccountFundsCompletelyExhausted =
+  "The funds in this account have been completely spent, and its balance \
+  \is now zero. Either add more funds to this account, or use a different \
+  \account for this transaction."
 ```
 
 ### 4. Reduce nesting.
