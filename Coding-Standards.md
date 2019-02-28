@@ -56,7 +56,7 @@ instance Bi Block where
       <> encode (blockExtraData block)
 ```
 
-### 2. Place comments on their own line, instead of attempting to align comments vertically:
+### 2. Place comments on their own line, instead of attempting to align them vertically:
 
 ```Haskell
 -- BAD
