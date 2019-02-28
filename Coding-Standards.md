@@ -88,13 +88,13 @@ Haskell provides convenient support for multi-line string literals:
 
 ```Haskell
 -- BAD
-errorAccountFundsCompletelyExhausted = "The funds in this account have been completely spent, and its balance is now zero. Either add more funds to this account, or use a different account for this transaction." 
+errorAccountFundsCompletelyExhausted = "The funds in this account have been completely spent, and its balance is now zero. Either add more funds to this account or use a different account for this transaction." 
 ```
 ```Haskell
 -- GOOD
 errorAccountFundsCompletelyExhausted =
   "The funds in this account have been completely spent, and its balance \
-  \is now zero. Either add more funds to this account, or use a different \
+  \is now zero. Either add more funds to this account or use a different \
   \account for this transaction."
 ```
 
