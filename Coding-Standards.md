@@ -81,6 +81,26 @@ mkMagicalBlock
      -- 'MagicalKey' does not have the right to sign this block.
   -> Block
 ```
+
+### 3. Break up long string literals.
+
+Haskell provides convenient support for multi-line string literals:
+
+```Haskell
+-- BAD
+errorWalletFundsCompletelyExhausted = "The funds in this wallet have been completely spent, and its balance is now zero. Either add more funds to this wallet, or use a different wallet." 
+```
+```Haskell
+-- GOOD
+errorWalletFundsCompletelyExhausted =
+  "The funds in this wallet have been completely spent, and its balance is now \
+  \zero. Either add more funds to this wallet, or use a different wallet." 
+```
+
+### 4. Reduce nesting.
+
+If your function contains so many levels of nesting that it's hard to keep things within 80 characters (even with careful use of wrapping), consider breaking your function up into smaller parts.
+
 </details>
 
 
